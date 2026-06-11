@@ -1,0 +1,65 @@
+platform:
+  code: solutions
+  organization: i-fikra
+  
+  name:
+    en: "Solutions Platform"
+    ar: "منصة الحلول"
+  
+  description:
+    en: "Enterprise solutions and code generation platform"
+    ar: "منصة الحلول المؤسسية وتوليد الأكواد"
+  
+  domain:
+    dev: api.solutions.i-fikra.local
+    staging: api-staging.solutions.i-fikra.com
+    production: api.solutions.i-fikra.com
+  
+  services:
+    enabled:
+      - builder
+
+    
+    builder:
+      enabled: true
+      replicas:
+        dev: 1
+        staging: 2
+        production: 3
+      runtime: dotnet
+      
+
+  database:
+    provider: postgresql
+    port: 5432
+    ssl_mode:
+      dev: disable
+      staging: require
+      production: require
+  
+  cache:
+    provider: redis
+    port: 6379
+  
+  messaging:
+    provider: rabbitmq
+    port: 5672
+  
+  observability:
+    logging:
+      provider: elasticsearch
+      level:
+        dev: DEBUG
+        staging: INFO
+        production: WARNING
+    
+    monitoring:
+      provider: prometheus
+      scrape_interval: 15s
+    
+    tracing:
+      provider: jaeger
+      sampling_rate:
+        dev: 1.0
+        staging: 0.5
+        production: 0.1

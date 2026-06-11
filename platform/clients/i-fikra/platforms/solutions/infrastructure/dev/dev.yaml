@@ -1,0 +1,58 @@
+environment:
+  name: dev
+  platform: solutions
+  organization: i-fikra
+  
+  cluster:
+    provider: kind
+    name: i-fikra-solutions-dev
+    
+  namespace: i-fikra-solutions-dev
+  
+  domain:
+    base: api.solutions.i-fikra.local
+    swagger: api.solutions.i-fikra.local
+    
+  ingress:
+    className: nginx
+    annotations:
+      nginx.ingress.kubernetes.io/ssl-redirect: "false"
+      nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+  
+  kong:
+    enabled: true
+    declarative_config: true
+    database: "off"
+    admin_port: 8001
+    proxy_port: 8000
+    
+  services:
+    builder:
+      image: builder:dev
+      replicas: 1
+      resources:
+        requests:
+          memory: 256Mi
+          cpu: 250m
+        limits:
+          memory: 512Mi
+          cpu: 500m
+      
+      env:
+        LOG_LEVEL: DEBUG
+        PYTHONUNBUFFERED: "1"
+        OUTPUT_PATH: /app/output
+  
+  database:
+    host: postgresql-dev.i-fikra-solutions-dev.svc.cluster.local
+    port: 5432
+    name: solutions_dev
+    ssl_mode: disable
+    
+  redis:
+    host: redis-dev.i-fikra-solutions-dev.svc.cluster.local
+    port: 6379
+    
+  secrets:
+    database_password: dev-password-123
+    redis_password: ""

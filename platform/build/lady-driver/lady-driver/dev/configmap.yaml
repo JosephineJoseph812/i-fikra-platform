@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-config
+  namespace: lady-driver-lady-driver-dev
+data:
+  ORGANIZATION_CODE: "lady-driver"
+  PLATFORM_CODE: "lady-driver"
+  ENVIRONMENT: "dev"
+  DOMAIN: ""
+  LOG_LEVEL: "INFO"

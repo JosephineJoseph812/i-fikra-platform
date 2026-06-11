@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: builder
+  namespace: i-fikra-solutions-dev
+  labels:
+    app: builder
+    platform: solutions
+    organization: i-fikra
+    environment: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: builder
+  template:
+    metadata:
+      labels:
+        app: builder
+        platform: solutions
+        version: "1.3.0"
+    spec:
+      containers:
+      - name: builder
+        image: builder:dev
+        imagePullPolicy: Never
+        
+        ports:
+        - name: http
+          containerPort: 8000
+        
+        envFrom:
+        - configMapRef:
+            name: platform-config
+        
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: platform-secrets
+              key: database-password
+        
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        
+        volumeMounts:
+        - name: output
+          mountPath: /app/output
+        
+        - name: branding
+          mountPath: /app/branding
+          readOnly: true
+        
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+        
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+      
+      volumes:
+      - name: output
+        emptyDir: {}
+      
+      - name: branding
+        configMap:
+          name: branding-config
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: platform-secrets
+  namespace: i-fikra-solutions-dev
+type: Opaque
+stringData:
+  database-password: dev-password-123
+  redis-password: ""

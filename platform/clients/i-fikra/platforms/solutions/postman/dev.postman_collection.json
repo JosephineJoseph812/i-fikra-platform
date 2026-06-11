@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "i-fikra Solutions Dev API",
+    "_postman_id": "f8c8b2f2-1b45-4c51-a1e9-000000000001",
+    "description": "Postman collection for i-fikra Solutions Dev Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://api.solutions.i-fikra.local"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Root",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": []
+        }
+      }
+    },
+    {
+      "name": "Generate Microservice (.NET)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"microservice_code\": \"order-service\",\n  \"runtime\": \"dotnet\",\n  \"output_path\": \"./output\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/generators/generate_microservice",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "generators",
+            "generate_microservice"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Generate Module (Platforms)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"microservice_code\": \"builder\",\n  \"module_code\": \"platforms\",\n  \"runtime\": \"dotnet\",\n  \"output_path\": \"./development/backend/microservices/builder\",\n  \"metadata\": {\n    \"code\": \"platforms\",\n    \"aggregates\": [\n      {\n        \"code\": \"platform\",\n        \"attributes\": [\n          { \"code\": \"organization\", \"type\": \"string\", \"is_required\": true },\n          { \"code\": \"platform_code\", \"type\": \"string\", \"is_required\": true },\n          { \"code\": \"environment\", \"type\": \"string\", \"is_required\": true },\n          { \"code\": \"domain\", \"type\": \"string\", \"is_required\": true }\n        ]\n      }\n    ]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/generators/generate_module",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "generators",
+            "generate_module"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Deploy Environment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organization\": \"i-fikra\",\n  \"platform\": \"solutions\",\n  \"environment\": \"dev\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/platforms/deploy_environment",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "platforms",
+            "deploy_environment"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Swagger UI",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/docs",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "docs"
+          ]
+        }
+      }
+    }
+  ]
+}

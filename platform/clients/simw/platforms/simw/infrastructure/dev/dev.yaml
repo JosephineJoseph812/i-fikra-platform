@@ -1,0 +1,19 @@
+environment: dev
+
+database:
+  host: localhost
+  port: 1433
+  name: i_fikra_solutions_dev
+  username: sa
+  password: "DevPassword123"
+
+domain:
+  api: api.solutions.i-fikra.local
+  web: web.solutions.i-fikra.local
+  mobileApi: mobile.solutions.i-fikra.local
+
+infrastructure:
+  replicas: 1
+  resources:
+    cpu: "500m"
+    memory: "512Mi"

@@ -1,0 +1,73 @@
+environment:
+  name: production
+  platform: solutions
+  organization: i-fikra
+  
+  cluster:
+    provider: eks  # or aks, gke
+    name: i-fikra-solutions-prod
+    region: us-east-1
+    
+  namespace: i-fikra-solutions-prod
+  
+  domain:
+    base: api.solutions.i-fikra.com
+    swagger: api.solutions.i-fikra.com/docs
+    
+  ingress:
+    className: nginx
+    annotations:
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+      nginx.ingress.kubernetes.io/rate-limit: "100"
+    
+    tls:
+      enabled: true
+      secretName: solutions-tls-cert
+  
+  kong:
+    enabled: true
+    database: postgres
+    admin_port: 8001
+    proxy_port: 8000
+    admin_api_secured: true
+    
+  services:
+    builder:
+      image: registry.i-fikra.com/builder:1.0.0
+      replicas: 3
+      resources:
+        requests:
+          memory: 512Mi
+          cpu: 500m
+        limits:
+          memory: 2Gi
+          cpu: 2000m
+      
+      autoscaling:
+        enabled: true
+        minReplicas: 3
+        maxReplicas: 10
+        targetCPUUtilizationPercentage: 70
+      
+      env:
+        LOG_LEVEL: WARNING
+        PYTHONUNBUFFERED: "1"
+        OUTPUT_PATH: s3://i-fikra-solutions-output
+  
+  database:
+    host: solutions-db.cluster-xyz.us-east-1.rds.amazonaws.com
+    port: 5432
+    name: solutions_prod
+    ssl_mode: require
+    
+  redis:
+    host: solutions-redis.abc123.0001.use1.cache.amazonaws.com
+    port: 6379
+    ssl: true
+    
+  secrets:
+    database_password: <from-secrets-manager>
+    redis_password: <from-secrets-manager>
+    aws_access_key: <from-secrets-manager>
+    aws_secret_key: <from-secrets-manager>

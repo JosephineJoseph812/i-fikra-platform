@@ -1,0 +1,5924 @@
+name: user
+domain: iam
+module: identity
+version: 1.8.0
+
+isAggregateRoot: true
+isAuditable: true
+isSoftDelete: true
+isMultiTenant: true
+
+localization:
+  name:
+    en: User
+    ar: مستخدم
+  pluralName:
+    en: Users
+    ar: مستخدمين
+  description:
+    en: Represents a user in the system.
+    ar: يمثل مستخدم في النظام.
+
+# =========================================================
+# ATTRIBUTES
+# =========================================================
+attributes:
+
+  # ---------------------------------------------------------
+  # Identity & Primary Key
+  # ---------------------------------------------------------
+
+  - name: id
+    isValueObject: false
+    type: number
+    primaryKey: true
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    icon: hashtag
+    localization:
+      name:
+        en: Id
+        ar: معرف
+      description:
+        en: Unique identifier for the user.
+        ar: معرف فريد للمستخدم.
+    length:
+      min: 1
+      max: 19
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: 1
+      max: 9999999999999999999
+      default: auto-generated
+      example: 12345
+      regExp: '^[0-9]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: id
+      SECONDARY_CODE: null
+      NAME_CODE: id
+      DESCRIPTION_CODE: unique-identifier
+      STATUS_ID: active
+      CATEGORY_ID: identity
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: number
+      FORMAT: int64
+      PATH: user.id
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: auto-generated
+      MIN: 1
+      MAX: 9999999999999999999
+      CONSTRAINTS: primary-key,not-null,unique
+      USAGE: identity
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Id
+      ICON: hashtag
+      ORDER: 1
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: username
+    isValueObject: false
+    type: string
+    primaryKey: false
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    icon: user
+    localization:
+      name:
+        en: Username
+        ar: اسم المستخدم
+      description:
+        en: Unique username for the user.
+        ar: اسم مستخدم فريد للمستخدم.
+    length:
+      min: 3
+      max: 50
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: johndoe
+      regExp: '^[a-zA-Z0-9_]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: username
+      SECONDARY_CODE: null
+      NAME_CODE: username
+      DESCRIPTION_CODE: unique-username
+      STATUS_ID: active
+      CATEGORY_ID: identity
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.username
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 3
+      MAX: 50
+      CONSTRAINTS: not-null,unique,indexed
+      USAGE: identity
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Username
+      ICON: user
+      ORDER: 2
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Contact Information — Email
+  # ---------------------------------------------------------
+
+  - name: email
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    icon: envelope
+    localization:
+      name:
+        en: Email
+        ar: البريد الإلكتروني
+      description:
+        en: Primary email address of the user.
+        ar: عنوان البريد الإلكتروني الأساسي للمستخدم.
+    length:
+      min: 5
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: john.doe@example.com
+      regExp: '^[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: email
+      SECONDARY_CODE: null
+      NAME_CODE: email
+      DESCRIPTION_CODE: primary-email
+      STATUS_ID: active
+      CATEGORY_ID: contact
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: email
+      PATH: user.email
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 5
+      MAX: 100
+      CONSTRAINTS: unique,indexed
+      USAGE: contact,authentication
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Email
+      ICON: envelope
+      ORDER: 3
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: emailVerified
+    isValueObject: false
+    type: boolean
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: envelope-check
+    localization:
+      name:
+        en: Email Verified
+        ar: البريد الإلكتروني موثق
+      description:
+        en: Indicates whether the user's primary email has been verified.
+        ar: يشير إلى ما إذا كان البريد الإلكتروني الأساسي للمستخدم قد تم التحقق منه.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: false
+      example: true
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: emailVerified
+      SECONDARY_CODE: null
+      NAME_CODE: email-verified
+      DESCRIPTION_CODE: email-verified-flag
+      STATUS_ID: active
+      CATEGORY_ID: contact
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: boolean
+      FORMAT: bool
+      PATH: user.emailVerified
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: false
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-null
+      USAGE: verification
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Email Verified
+      ICON: envelope-check
+      ORDER: 4
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Contact Information — Phone
+  # ---------------------------------------------------------
+
+  - name: phoneNumber
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    icon: phone
+    localization:
+      name:
+        en: Phone Number
+        ar: رقم الهاتف
+      description:
+        en: Primary phone number of the user in E.164 format.
+        ar: رقم الهاتف الأساسي للمستخدم بتنسيق E.164.
+    length:
+      min: 7
+      max: 20
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '+966501234567'
+      regExp: '^\+[1-9]\d{1,14}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: phoneNumber
+      SECONDARY_CODE: null
+      NAME_CODE: phone-number
+      DESCRIPTION_CODE: primary-phone
+      STATUS_ID: active
+      CATEGORY_ID: contact
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: e164
+      PATH: user.phoneNumber
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 7
+      MAX: 20
+      CONSTRAINTS: unique,indexed
+      USAGE: contact,authentication
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Phone Number
+      ICON: phone
+      ORDER: 5
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: phoneNumberVerified
+    isValueObject: false
+    type: boolean
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: phone-check
+    localization:
+      name:
+        en: Phone Number Verified
+        ar: رقم الهاتف موثق
+      description:
+        en: Indicates whether the user's phone number has been verified.
+        ar: يشير إلى ما إذا كان رقم هاتف المستخدم قد تم التحقق منه.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: false
+      example: true
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: phoneNumberVerified
+      SECONDARY_CODE: null
+      NAME_CODE: phone-number-verified
+      DESCRIPTION_CODE: phone-verified-flag
+      STATUS_ID: active
+      CATEGORY_ID: contact
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: boolean
+      FORMAT: bool
+      PATH: user.phoneNumberVerified
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: false
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-null
+      USAGE: verification
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Phone Number Verified
+      ICON: phone-check
+      ORDER: 6
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Identity Documents
+  # ---------------------------------------------------------
+
+  - name: nationalId
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: true
+    isIndexed: true
+    isPublic: false
+    icon: id-card
+    localization:
+      name:
+        en: National ID
+        ar: رقم الهوية الوطنية
+      description:
+        en: National identity document number issued by the user's country.
+        ar: رقم وثيقة الهوية الوطنية الصادرة عن بلد المستخدم.
+    length:
+      min: 5
+      max: 30
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '1234567890'
+      regExp: '^[A-Z0-9\-]{5,30}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: nationalId
+      SECONDARY_CODE: national-identity-number
+      NAME_CODE: national-id
+      DESCRIPTION_CODE: national-id-document
+      STATUS_ID: active
+      CATEGORY_ID: identity-document
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.nationalId
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 5
+      MAX: 30
+      CONSTRAINTS: unique,indexed
+      USAGE: identity,kyc
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: National ID
+      ICON: id-card
+      ORDER: 7
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: passportNumber
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: true
+    isIndexed: true
+    isPublic: false
+    icon: passport
+    localization:
+      name:
+        en: Passport Number
+        ar: رقم جواز السفر
+      description:
+        en: International passport document number of the user.
+        ar: رقم جواز السفر الدولي للمستخدم.
+    length:
+      min: 6
+      max: 20
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: A12345678
+      regExp: '^[A-Z0-9]{6,20}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: passportNumber
+      SECONDARY_CODE: passport-no
+      NAME_CODE: passport-number
+      DESCRIPTION_CODE: passport-document
+      STATUS_ID: active
+      CATEGORY_ID: identity-document
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.passportNumber
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 6
+      MAX: 20
+      CONSTRAINTS: unique,indexed
+      USAGE: identity,kyc,travel
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Passport Number
+      ICON: passport
+      ORDER: 8
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Location
+  # ---------------------------------------------------------
+
+  - name: locationId
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: false
+    icon: map-pin
+    localization:
+      name:
+        en: Location ID
+        ar: معرف الموقع
+      description:
+        en: Reference to the user's location record (country, city, address).
+        ar: مرجع إلى سجل موقع المستخدم (البلد، المدينة، العنوان).
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 501
+      regExp: '^[0-9]+$'
+    enum: null
+    foreignKey:
+      entity: location
+      attribute: id
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: locationId
+      SECONDARY_CODE: location-ref
+      NAME_CODE: location-id
+      DESCRIPTION_CODE: location-reference
+      STATUS_ID: active
+      CATEGORY_ID: location
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: number
+      FORMAT: int64
+      PATH: user.locationId
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: indexed,foreign-key
+      USAGE: location
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Location ID
+      ICON: map-pin
+      ORDER: 9
+      IS_PUBLIC: false
+      LOOKUP: location.id
+      DEPTH: 1
+
+  - name: countryCode
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: flag
+    localization:
+      name:
+        en: Country Code
+        ar: رمز الدولة
+      description:
+        en: ISO 3166-1 alpha-2 country code of the user's location.
+        ar: رمز الدولة وفق ISO 3166-1 ألفا-2 لموقع المستخدم.
+    length:
+      min: 2
+      max: 2
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: SA
+      regExp: '^[A-Z]{2}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: locationId
+      CODE: countryCode
+      SECONDARY_CODE: iso-3166-1-alpha2
+      NAME_CODE: country-code
+      DESCRIPTION_CODE: iso-country-code
+      STATUS_ID: active
+      CATEGORY_ID: location
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: iso-3166-1-alpha2
+      PATH: user.countryCode
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 2
+      MAX: 2
+      CONSTRAINTS: indexed
+      USAGE: location,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Country Code
+      ICON: flag
+      ORDER: 10
+      IS_PUBLIC: true
+      LOOKUP: country.code
+      DEPTH: 1
+
+  - name: nationality
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: globe
+    localization:
+      name:
+        en: Nationality
+        ar: الجنسية
+      description:
+        en: ISO 3166-1 alpha-2 code representing the user's nationality.
+        ar: رمز ISO 3166-1 ألفا-2 الذي يمثل جنسية المستخدم.
+    length:
+      min: 2
+      max: 2
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: SA
+      regExp: '^[A-Z]{2}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: locationId
+      CODE: nationality
+      SECONDARY_CODE: nationality-code
+      NAME_CODE: nationality
+      DESCRIPTION_CODE: user-nationality
+      STATUS_ID: active
+      CATEGORY_ID: location
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: iso-3166-1-alpha2
+      PATH: user.nationality
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 2
+      MAX: 2
+      CONSTRAINTS: indexed
+      USAGE: identity,kyc,location
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Nationality
+      ICON: globe
+      ORDER: 11
+      IS_PUBLIC: true
+      LOOKUP: country.code
+      DEPTH: 1
+
+  - name: city
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: building-city
+    localization:
+      name:
+        en: City
+        ar: المدينة
+      description:
+        en: City of the user's primary address.
+        ar: مدينة العنوان الأساسي للمستخدم.
+    length:
+      min: 1
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Riyadh
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: locationId
+      CODE: city
+      SECONDARY_CODE: city-name
+      NAME_CODE: city
+      DESCRIPTION_CODE: user-city
+      STATUS_ID: active
+      CATEGORY_ID: location
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.city
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 100
+      CONSTRAINTS: indexed
+      USAGE: location
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: City
+      ICON: building-city
+      ORDER: 12
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 1
+
+  - name: postalCode
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: mailbox
+    localization:
+      name:
+        en: Postal Code
+        ar: الرمز البريدي
+      description:
+        en: Postal or ZIP code of the user's primary address.
+        ar: الرمز البريدي أو رمز ZIP للعنوان الأساسي للمستخدم.
+    length:
+      min: 3
+      max: 20
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '12345'
+      regExp: '^[A-Z0-9\s\-]{3,20}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: locationId
+      CODE: postalCode
+      SECONDARY_CODE: zip-code
+      NAME_CODE: postal-code
+      DESCRIPTION_CODE: user-postal-code
+      STATUS_ID: active
+      CATEGORY_ID: location
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.postalCode
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 3
+      MAX: 20
+      CONSTRAINTS: null
+      USAGE: location,shipping
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Postal Code
+      ICON: mailbox
+      ORDER: 13
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 1
+
+  - name: address
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: map
+    localization:
+      name:
+        en: Address
+        ar: العنوان
+      description:
+        en: Full street address of the user.
+        ar: العنوان الكامل للشارع للمستخدم.
+    length:
+      min: 5
+      max: 500
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '123 King Fahd Road, Al Olaya District'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: locationId
+      CODE: address
+      SECONDARY_CODE: street-address
+      NAME_CODE: address
+      DESCRIPTION_CODE: user-address
+      STATUS_ID: active
+      CATEGORY_ID: location
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: text
+      PATH: user.address
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 5
+      MAX: 500
+      CONSTRAINTS: null
+      USAGE: location,shipping
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Address
+      ICON: map
+      ORDER: 14
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 1
+
+  # ---------------------------------------------------------
+  # Authentication — Password
+  # ---------------------------------------------------------
+
+  - name: passwordHash
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: lock
+    localization:
+      name:
+        en: Password Hash
+        ar: كلمة المرور المشفرة
+      description:
+        en: Bcrypt/Argon2 hashed password. Plaintext is never stored.
+        ar: كلمة المرور المشفرة. لا يتم تخزين النص الصريح أبدًا.
+    length:
+      min: 60
+      max: 255
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '$argon2id$v=19$m=65536,t=3,p=4$...'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: passwordHash
+      SECONDARY_CODE: password-digest
+      NAME_CODE: password-hash
+      DESCRIPTION_CODE: hashed-password
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: argon2id
+      PATH: user.passwordHash
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 60
+      MAX: 255
+      CONSTRAINTS: not-public,encrypted
+      USAGE: authentication
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Password Hash
+      ICON: lock
+      ORDER: 15
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: passwordChangedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: Password Changed At
+        ar: تاريخ تغيير كلمة المرور
+      description:
+        en: Timestamp of the last password change. Used to invalidate old sessions.
+        ar: توقيت آخر تغيير لكلمة المرور. يُستخدم لإبطال الجلسات القديمة.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T10:30:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: passwordChangedAt
+      SECONDARY_CODE: null
+      NAME_CODE: password-changed-at
+      DESCRIPTION_CODE: password-change-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.passwordChangedAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,security
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Password Changed At
+      ICON: clock
+      ORDER: 16
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: passwordResetToken
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: key
+    localization:
+      name:
+        en: Password Reset Token
+        ar: رمز إعادة تعيين كلمة المرور
+      description:
+        en: Hashed one-time token for password reset flow.
+        ar: رمز مؤقت مشفر لإعادة تعيين كلمة المرور.
+    length:
+      min: null
+      max: 255
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: null
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: passwordResetToken
+      SECONDARY_CODE: reset-token
+      NAME_CODE: password-reset-token
+      DESCRIPTION_CODE: password-reset-token
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.passwordResetToken
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 255
+      CONSTRAINTS: hashed,not-public
+      USAGE: authentication,password-reset
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Password Reset Token
+      ICON: key
+      ORDER: 17
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: passwordResetTokenExpiresAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: Password Reset Token Expires At
+        ar: تاريخ انتهاء رمز إعادة التعيين
+      description:
+        en: Expiry timestamp for the password reset token.
+        ar: توقيت انتهاء صلاحية رمز إعادة تعيين كلمة المرور.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T11:30:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: passwordResetTokenExpiresAt
+      SECONDARY_CODE: reset-token-expiry
+      NAME_CODE: password-reset-token-expires-at
+      DESCRIPTION_CODE: reset-token-expiry-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.passwordResetTokenExpiresAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,password-reset
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Password Reset Token Expires At
+      ICON: clock
+      ORDER: 18
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Authentication — OTP (One-Time Password)
+  # ---------------------------------------------------------
+
+  - name: otpCode
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: shield-check
+    localization:
+      name:
+        en: OTP Code
+        ar: رمز التحقق المؤقت
+      description:
+        en: Hashed OTP value sent to the user via SMS, email, or voice.
+        ar: قيمة رمز التحقق المؤقت المشفرة المرسلة عبر SMS أو البريد الإلكتروني أو الصوت.
+    length:
+      min: null
+      max: 255
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: null
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: otpCode
+      SECONDARY_CODE: otp-hash
+      NAME_CODE: otp-code
+      DESCRIPTION_CODE: one-time-password-code
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: hashed
+      PATH: user.otpCode
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 255
+      CONSTRAINTS: hashed,not-public
+      USAGE: authentication,otp
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: OTP Code
+      ICON: shield-check
+      ORDER: 19
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: otpMethod
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: send
+    localization:
+      name:
+        en: OTP Method
+        ar: طريقة إرسال رمز التحقق
+      description:
+        en: Delivery channel used for the most recent OTP (sms, email, voice).
+        ar: قناة التسليم المستخدمة لرمز التحقق المؤقت الأخير (SMS، البريد الإلكتروني، الصوت).
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: sms
+      regExp: null
+    enum:
+      - sms
+      - email
+      - voice
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: otpMethod
+      SECONDARY_CODE: otp-channel
+      NAME_CODE: otp-method
+      DESCRIPTION_CODE: otp-delivery-method
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: enum
+      PATH: user.otpMethod
+      EXPRESSION: null
+      ENUM: sms,email,voice
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,otp
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: OTP Method
+      ICON: send
+      ORDER: 20
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: otpExpiresAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: OTP Expires At
+        ar: تاريخ انتهاء رمز التحقق
+      description:
+        en: Expiry timestamp for the current OTP code.
+        ar: توقيت انتهاء صلاحية رمز التحقق الحالي.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T10:35:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: otpExpiresAt
+      SECONDARY_CODE: otp-expiry
+      NAME_CODE: otp-expires-at
+      DESCRIPTION_CODE: otp-expiry-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.otpExpiresAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,otp
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: OTP Expires At
+      ICON: clock
+      ORDER: 21
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: otpVerifiedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: OTP Verified At
+        ar: تاريخ التحقق من رمز التحقق
+      description:
+        en: Timestamp when the OTP was successfully verified.
+        ar: توقيت التحقق الناجح من رمز التحقق المؤقت.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T10:32:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: otpVerifiedAt
+      SECONDARY_CODE: null
+      NAME_CODE: otp-verified-at
+      DESCRIPTION_CODE: otp-verification-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.otpVerifiedAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,otp
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: OTP Verified At
+      ICON: clock
+      ORDER: 22
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: otpAttempts
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: shield-exclamation
+    localization:
+      name:
+        en: OTP Attempts
+        ar: محاولات رمز التحقق
+      description:
+        en: Number of failed OTP verification attempts for the current code.
+        ar: عدد محاولات التحقق الفاشلة من رمز التحقق الحالي.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: 0
+      max: 10
+      default: 0
+      example: 0
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: otpAttempts
+      SECONDARY_CODE: otp-fail-count
+      NAME_CODE: otp-attempts
+      DESCRIPTION_CODE: otp-failed-attempts-counter
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: number
+      FORMAT: int
+      PATH: user.otpAttempts
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: 0
+      MIN: 0
+      MAX: 10
+      CONSTRAINTS: not-null
+      USAGE: authentication,otp,security
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: OTP Attempts
+      ICON: shield-exclamation
+      ORDER: 23
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: otpLastSentAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: OTP Last Sent At
+        ar: تاريخ آخر إرسال لرمز التحقق
+      description:
+        en: Timestamp when the most recent OTP was dispatched. Used for rate-limiting resend requests.
+        ar: توقيت إرسال رمز التحقق المؤقت الأخير. يُستخدم للتحكم في معدل إعادة الإرسال.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T10:30:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: otpLastSentAt
+      SECONDARY_CODE: otp-sent-timestamp
+      NAME_CODE: otp-last-sent-at
+      DESCRIPTION_CODE: otp-last-sent-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.otpLastSentAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,otp,rate-limiting
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: OTP Last Sent At
+      ICON: clock
+      ORDER: 24
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Authentication — Token-Based
+  # ---------------------------------------------------------
+
+  - name: accessToken
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: key
+    localization:
+      name:
+        en: Access Token
+        ar: رمز الوصول
+      description:
+        en: Hashed current access token for stateful token tracking. Never returned in full via API.
+        ar: رمز الوصول الحالي المشفر لتتبع الرموز ذات الحالة. لا يُعاد كاملاً عبر الواجهة البرمجية.
+    length:
+      min: null
+      max: 512
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: null
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: accessToken
+      SECONDARY_CODE: bearer-token
+      NAME_CODE: access-token
+      DESCRIPTION_CODE: hashed-access-token
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: hashed
+      PATH: user.accessToken
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 512
+      CONSTRAINTS: hashed,not-public
+      USAGE: authentication,session
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Access Token
+      ICON: key
+      ORDER: 25
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: accessTokenExpiresAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: Access Token Expires At
+        ar: تاريخ انتهاء رمز الوصول
+      description:
+        en: Expiry timestamp of the current access token.
+        ar: توقيت انتهاء صلاحية رمز الوصول الحالي.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T11:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: accessTokenExpiresAt
+      SECONDARY_CODE: access-token-expiry
+      NAME_CODE: access-token-expires-at
+      DESCRIPTION_CODE: access-token-expiry-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.accessTokenExpiresAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,session
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Access Token Expires At
+      ICON: clock
+      ORDER: 26
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: refreshToken
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: key
+    localization:
+      name:
+        en: Refresh Token
+        ar: رمز التحديث
+      description:
+        en: Hashed refresh token used to obtain new access tokens without re-authentication.
+        ar: رمز التحديث المشفر المستخدم للحصول على رموز وصول جديدة دون إعادة المصادقة.
+    length:
+      min: null
+      max: 512
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: null
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: refreshToken
+      SECONDARY_CODE: refresh-token-hash
+      NAME_CODE: refresh-token
+      DESCRIPTION_CODE: hashed-refresh-token
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: hashed
+      PATH: user.refreshToken
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 512
+      CONSTRAINTS: hashed,not-public
+      USAGE: authentication,session
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Refresh Token
+      ICON: key
+      ORDER: 27
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: refreshTokenExpiresAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: Refresh Token Expires At
+        ar: تاريخ انتهاء رمز التحديث
+      description:
+        en: Expiry timestamp of the current refresh token.
+        ar: توقيت انتهاء صلاحية رمز التحديث الحالي.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-02-15T10:30:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: refreshTokenExpiresAt
+      SECONDARY_CODE: refresh-token-expiry
+      NAME_CODE: refresh-token-expires-at
+      DESCRIPTION_CODE: refresh-token-expiry-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.refreshTokenExpiresAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,session
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Refresh Token Expires At
+      ICON: clock
+      ORDER: 28
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: refreshTokenRotatedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: Refresh Token Rotated At
+        ar: تاريخ تدوير رمز التحديث
+      description:
+        en: Timestamp of the last refresh token rotation. Aids in detecting token reuse attacks.
+        ar: توقيت آخر تدوير لرمز التحديث. يساعد في الكشف عن هجمات إعادة استخدام الرموز.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-20T08:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: refreshTokenRotatedAt
+      SECONDARY_CODE: token-rotation-timestamp
+      NAME_CODE: refresh-token-rotated-at
+      DESCRIPTION_CODE: refresh-token-rotation-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.refreshTokenRotatedAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,security
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Refresh Token Rotated At
+      ICON: clock
+      ORDER: 29
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: apiKey
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: key
+    localization:
+      name:
+        en: API Key
+        ar: مفتاح الواجهة البرمجية
+      description:
+        en: Hashed API key for machine-to-machine authentication. Only the prefix is shown to the user.
+        ar: مفتاح الواجهة البرمجية المشفر للمصادقة بين الآلات. يُعرض للمستخدم البادئة فقط.
+    length:
+      min: null
+      max: 512
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: null
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: apiKey
+      SECONDARY_CODE: api-key-hash
+      NAME_CODE: api-key
+      DESCRIPTION_CODE: hashed-api-key
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: hashed
+      PATH: user.apiKey
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 512
+      CONSTRAINTS: hashed,not-public
+      USAGE: authentication,m2m
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: API Key
+      ICON: key
+      ORDER: 30
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: apiKeyPrefix
+    isValueObject: false
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: tag
+    localization:
+      name:
+        en: API Key Prefix
+        ar: بادئة مفتاح الواجهة البرمجية
+      description:
+        en: Visible non-sensitive prefix of the API key shown to the user for identification (e.g. usr_live_xxxx).
+        ar: البادئة المرئية غير الحساسة لمفتاح الواجهة البرمجية تُعرض للمستخدم للتعريف (مثل usr_live_xxxx).
+    length:
+      min: null
+      max: 20
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 'usr_live_abcd'
+      regExp: '^[a-z0-9_]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: apiKeyPrefix
+      SECONDARY_CODE: api-key-hint
+      NAME_CODE: api-key-prefix
+      DESCRIPTION_CODE: visible-api-key-prefix
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.apiKeyPrefix
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 20
+      CONSTRAINTS: null
+      USAGE: authentication,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: API Key Prefix
+      ICON: tag
+      ORDER: 31
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: apiKeyExpiresAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: API Key Expires At
+        ar: تاريخ انتهاء مفتاح الواجهة البرمجية
+      description:
+        en: Expiry timestamp of the current API key.
+        ar: توقيت انتهاء صلاحية مفتاح الواجهة البرمجية الحالي.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2025-01-01T00:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: apiKeyExpiresAt
+      SECONDARY_CODE: api-key-expiry
+      NAME_CODE: api-key-expires-at
+      DESCRIPTION_CODE: api-key-expiry-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.apiKeyExpiresAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,m2m
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: API Key Expires At
+      ICON: clock
+      ORDER: 32
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: apiKeyLastUsedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: API Key Last Used At
+        ar: تاريخ آخر استخدام لمفتاح الواجهة البرمجية
+      description:
+        en: Timestamp of the most recent successful request authenticated with the API key.
+        ar: توقيت آخر طلب ناجح تمت مصادقته باستخدام مفتاح الواجهة البرمجية.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-06-01T14:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: apiKeyLastUsedAt
+      SECONDARY_CODE: api-key-last-used
+      NAME_CODE: api-key-last-used-at
+      DESCRIPTION_CODE: api-key-last-use-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.apiKeyLastUsedAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: API Key Last Used At
+      ICON: clock
+      ORDER: 33
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: magicLinkToken
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: wand
+    localization:
+      name:
+        en: Magic Link Token
+        ar: رمز الرابط السحري
+      description:
+        en: Hashed single-use magic link token for passwordless email login.
+        ar: رمز الرابط السحري المشفر أحادي الاستخدام لتسجيل الدخول بدون كلمة مرور عبر البريد الإلكتروني.
+    length:
+      min: null
+      max: 512
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: null
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: magicLinkToken
+      SECONDARY_CODE: passwordless-token
+      NAME_CODE: magic-link-token
+      DESCRIPTION_CODE: hashed-magic-link-token
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: hashed
+      PATH: user.magicLinkToken
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 512
+      CONSTRAINTS: hashed,not-public
+      USAGE: authentication,passwordless
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Magic Link Token
+      ICON: wand
+      ORDER: 34
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: magicLinkTokenExpiresAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: Magic Link Token Expires At
+        ar: تاريخ انتهاء رمز الرابط السحري
+      description:
+        en: Expiry timestamp for the magic link token.
+        ar: توقيت انتهاء صلاحية رمز الرابط السحري.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T10:45:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: magicLinkTokenExpiresAt
+      SECONDARY_CODE: magic-link-expiry
+      NAME_CODE: magic-link-token-expires-at
+      DESCRIPTION_CODE: magic-link-expiry-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.magicLinkTokenExpiresAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,passwordless
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Magic Link Token Expires At
+      ICON: clock
+      ORDER: 35
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: magicLinkSentAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: Magic Link Sent At
+        ar: تاريخ إرسال الرابط السحري
+      description:
+        en: Timestamp when the most recent magic link email was dispatched.
+        ar: توقيت إرسال أحدث بريد إلكتروني يحتوي على الرابط السحري.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T10:30:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: magicLinkSentAt
+      SECONDARY_CODE: magic-link-sent-timestamp
+      NAME_CODE: magic-link-sent-at
+      DESCRIPTION_CODE: magic-link-sent-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.magicLinkSentAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,passwordless,rate-limiting
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Magic Link Sent At
+      ICON: clock
+      ORDER: 36
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: personalAccessTokens
+    isValueObject: true
+    type: json
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: key
+    localization:
+      name:
+        en: Personal Access Tokens
+        ar: رموز الوصول الشخصية
+      description:
+        en: >
+          JSON array of GitHub-style scoped personal access tokens (PATs).
+          Each PAT stores its name, hashed value, scopes, and expiry.
+          The raw token is only shown once at creation time.
+        ar: >
+          مصفوفة JSON من رموز الوصول الشخصية ذات النطاقات بأسلوب GitHub.
+          تخزن كل رمز اسمه وقيمته المشفرة ونطاقاته وتاريخ انتهاء صلاحيته.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: '[]'
+      example: null
+      regExp: null
+    enum: null
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+            description: User-assigned label for the PAT
+          tokenHash:
+            type: string
+            description: Hashed PAT value. Raw token is never stored.
+          prefix:
+            type: string
+            description: Visible prefix shown to the user for identification
+          scopes:
+            type: array
+            items:
+              type: string
+            description: List of permission scopes granted to this PAT
+          expiresAt:
+            type: datetime
+            nullable: true
+            description: Optional expiry timestamp
+          lastUsedAt:
+            type: datetime
+            nullable: true
+            description: Timestamp of the most recent use
+          createdAt:
+            type: datetime
+            description: Timestamp when this PAT was created
+          revokedAt:
+            type: datetime
+            nullable: true
+            description: Timestamp when this PAT was revoked
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: personalAccessTokens
+      SECONDARY_CODE: pat-list
+      NAME_CODE: personal-access-tokens
+      DESCRIPTION_CODE: scoped-personal-access-tokens
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: json
+      FORMAT: json-array
+      PATH: user.personalAccessTokens
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: '[]'
+      MIN: null
+      MAX: null
+      CONSTRAINTS: encrypted,not-public
+      USAGE: authentication,m2m,developer
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Personal Access Tokens
+      ICON: key
+      ORDER: 37
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Authentication — Multi-Factor Authentication (MFA)
+  # ---------------------------------------------------------
+
+  - name: mfaEnabled
+    isValueObject: false
+    type: boolean
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: shield
+    localization:
+      name:
+        en: MFA Enabled
+        ar: المصادقة متعددة العوامل مفعلة
+      description:
+        en: Indicates whether multi-factor authentication is enabled for the user.
+        ar: يشير إلى ما إذا كانت المصادقة متعددة العوامل مفعلة للمستخدم.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: false
+      example: true
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: mfaEnabled
+      SECONDARY_CODE: mfa-active
+      NAME_CODE: mfa-enabled
+      DESCRIPTION_CODE: mfa-enabled-flag
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: boolean
+      FORMAT: bool
+      PATH: user.mfaEnabled
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: false
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-null
+      USAGE: authentication,mfa
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: MFA Enabled
+      ICON: shield
+      ORDER: 38
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: mfaMethod
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: shield
+    localization:
+      name:
+        en: MFA Method
+        ar: طريقة المصادقة متعددة العوامل
+      description:
+        en: The preferred MFA method configured by the user.
+        ar: طريقة المصادقة متعددة العوامل المفضلة التي يحددها المستخدم.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: totp
+      regExp: null
+    enum:
+      - totp
+      - sms
+      - email
+      - backup-codes
+      - push
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: mfaMethod
+      SECONDARY_CODE: mfa-type
+      NAME_CODE: mfa-method
+      DESCRIPTION_CODE: preferred-mfa-method
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: enum
+      PATH: user.mfaMethod
+      EXPRESSION: null
+      ENUM: totp,sms,email,backup-codes,push
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,mfa
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: MFA Method
+      ICON: shield
+      ORDER: 39
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: mfaSecret
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    isEncrypted: true
+    icon: shield-lock
+    localization:
+      name:
+        en: MFA Secret
+        ar: مفتاح المصادقة متعددة العوامل
+      description:
+        en: Encrypted TOTP shared secret (Base32). Never exposed via API.
+        ar: المفتاح المشترك المشفر لـ TOTP (Base32). لا يُكشف عبر الواجهة البرمجية أبدًا.
+    length:
+      min: null
+      max: 255
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: null
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: mfaSecret
+      SECONDARY_CODE: totp-secret
+      NAME_CODE: mfa-secret
+      DESCRIPTION_CODE: encrypted-totp-secret
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: base32-encrypted
+      PATH: user.mfaSecret
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 255
+      CONSTRAINTS: encrypted,not-public
+      USAGE: authentication,mfa,totp
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: MFA Secret
+      ICON: shield-lock
+      ORDER: 40
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: mfaSecretVerified
+    isValueObject: false
+    type: boolean
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: shield-check
+    localization:
+      name:
+        en: MFA Secret Verified
+        ar: تم التحقق من مفتاح MFA
+      description:
+        en: Indicates the TOTP secret has been confirmed by the user at least once.
+        ar: يشير إلى أن المفتاح المشترك لـ TOTP قد تم تأكيده من قبل المستخدم مرة واحدة على الأقل.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: false
+      example: true
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: mfaSecretVerified
+      SECONDARY_CODE: totp-verified
+      NAME_CODE: mfa-secret-verified
+      DESCRIPTION_CODE: mfa-secret-verified-flag
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: boolean
+      FORMAT: bool
+      PATH: user.mfaSecretVerified
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: false
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-null
+      USAGE: authentication,mfa
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: MFA Secret Verified
+      ICON: shield-check
+      ORDER: 41
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: mfaBackupCodes
+    isValueObject: true
+    type: json
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    isEncrypted: true
+    icon: shield
+    localization:
+      name:
+        en: MFA Backup Codes
+        ar: رموز النسخ الاحتياطي لـ MFA
+      description:
+        en: Array of hashed single-use backup codes for account recovery.
+        ar: مصفوفة من رموز النسخ الاحتياطي المشفرة أحادية الاستخدام لاسترداد الحساب.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: '[]'
+      example: null
+      regExp: null
+    enum: null
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          codeHash:
+            type: string
+            description: Hashed backup code
+          usedAt:
+            type: datetime
+            nullable: true
+            description: Timestamp when consumed
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: mfaBackupCodes
+      SECONDARY_CODE: backup-codes
+      NAME_CODE: mfa-backup-codes
+      DESCRIPTION_CODE: hashed-mfa-backup-codes
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: json
+      FORMAT: json-array
+      PATH: user.mfaBackupCodes
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: '[]'
+      MIN: null
+      MAX: null
+      CONSTRAINTS: encrypted,not-public
+      USAGE: authentication,mfa,recovery
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: MFA Backup Codes
+      ICON: shield
+      ORDER: 42
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: mfaRecoveryEmail
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: envelope-shield
+    localization:
+      name:
+        en: MFA Recovery Email
+        ar: بريد الاسترداد لـ MFA
+      description:
+        en: Secondary email address used solely for MFA recovery.
+        ar: عنوان بريد إلكتروني ثانوي يُستخدم فقط لاسترداد MFA.
+    length:
+      min: null
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: recovery@example.com
+      regExp: '^[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: mfaRecoveryEmail
+      SECONDARY_CODE: recovery-email
+      NAME_CODE: mfa-recovery-email
+      DESCRIPTION_CODE: mfa-recovery-email-address
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: email
+      PATH: user.mfaRecoveryEmail
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 100
+      CONSTRAINTS: not-public
+      USAGE: authentication,mfa,recovery
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: MFA Recovery Email
+      ICON: envelope-shield
+      ORDER: 43
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: mfaEnrolledAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: MFA Enrolled At
+        ar: تاريخ تفعيل MFA
+      description:
+        en: Timestamp when MFA was successfully enrolled.
+        ar: توقيت نجاح تسجيل المصادقة متعددة العوامل.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-10T09:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: mfaEnrolledAt
+      SECONDARY_CODE: mfa-enrollment-timestamp
+      NAME_CODE: mfa-enrolled-at
+      DESCRIPTION_CODE: mfa-enrollment-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.mfaEnrolledAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,mfa,audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: MFA Enrolled At
+      ICON: clock
+      ORDER: 44
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: mfaLastUsedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: MFA Last Used At
+        ar: آخر استخدام لـ MFA
+      description:
+        en: Timestamp of the most recent successful MFA challenge.
+        ar: توقيت آخر تحدي MFA ناجح.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-06-01T12:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: mfaLastUsedAt
+      SECONDARY_CODE: mfa-last-use
+      NAME_CODE: mfa-last-used-at
+      DESCRIPTION_CODE: mfa-last-use-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.mfaLastUsedAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,mfa,audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: MFA Last Used At
+      ICON: clock
+      ORDER: 45
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Authentication — Social / OAuth Identity Providers
+  # ---------------------------------------------------------
+
+  - name: socialProviders
+    isValueObject: true
+    type: json
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: share-nodes
+    localization:
+      name:
+        en: Social Providers
+        ar: مزودو الهوية الاجتماعية
+      description:
+        en: >
+          List of linked OAuth/OIDC social identity providers.
+          Each entry holds the provider name, external subject ID,
+          display name, avatar URL, tokens, and link timestamps.
+        ar: >
+          قائمة بمزودي الهوية الاجتماعية المرتبطين عبر OAuth/OIDC.
+          تحتوي كل مدخلة على اسم المزود ومعرف الموضوع الخارجي والاسم المعروض وصورة الرمز والرموز وطوابع الوقت.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: '[]'
+      example: null
+      regExp: null
+    enum: null
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          provider:
+            type: string
+            description: Provider identifier
+            enum:
+              - google
+              - facebook
+              - twitter-x
+              - github
+              - linkedin
+              - apple
+              - microsoft
+              - slack
+              - discord
+          providerUserId:
+            type: string
+            description: External subject (sub) claim from the provider
+          displayName:
+            type: string
+            nullable: true
+          avatarUrl:
+            type: string
+            nullable: true
+          email:
+            type: string
+            nullable: true
+            description: Email returned by the provider (may differ from primary)
+          accessToken:
+            type: string
+            nullable: true
+            isEncrypted: true
+            description: Encrypted OAuth access token
+          refreshToken:
+            type: string
+            nullable: true
+            isEncrypted: true
+            description: Encrypted OAuth refresh token
+          tokenExpiresAt:
+            type: datetime
+            nullable: true
+          linkedAt:
+            type: datetime
+          unlinkedAt:
+            type: datetime
+            nullable: true
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: socialProviders
+      SECONDARY_CODE: oauth-providers
+      NAME_CODE: social-providers
+      DESCRIPTION_CODE: linked-oauth-providers
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: json
+      FORMAT: json-array
+      PATH: user.socialProviders
+      EXPRESSION: null
+      ENUM: google,facebook,twitter-x,github,linkedin,apple,microsoft,slack,discord
+      DEFAULT: '[]'
+      MIN: null
+      MAX: null
+      CONSTRAINTS: encrypted,not-public
+      USAGE: authentication,social,oauth
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Social Providers
+      ICON: share-nodes
+      ORDER: 46
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Authentication — Biometric / WebAuthn
+  # ---------------------------------------------------------
+
+  - name: biometricEnabled
+    isValueObject: false
+    type: boolean
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: fingerprint
+    localization:
+      name:
+        en: Biometric Login Enabled
+        ar: تسجيل الدخول البيومتري مفعل
+      description:
+        en: Indicates whether the user has enrolled at least one biometric credential.
+        ar: يشير إلى ما إذا كان المستخدم قد سجّل بيانات اعتماد بيومترية واحدة على الأقل.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: false
+      example: true
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: biometricEnabled
+      SECONDARY_CODE: webauthn-enabled
+      NAME_CODE: biometric-enabled
+      DESCRIPTION_CODE: biometric-login-enabled-flag
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: boolean
+      FORMAT: bool
+      PATH: user.biometricEnabled
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: false
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-null
+      USAGE: authentication,biometric
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Biometric Login Enabled
+      ICON: fingerprint
+      ORDER: 47
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: biometricCredentials
+    isValueObject: true
+    type: json
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: fingerprint
+    localization:
+      name:
+        en: Biometric Credentials
+        ar: بيانات الاعتماد البيومترية
+      description:
+        en: >
+          WebAuthn / FIDO2 passkey credentials registered by the user.
+          Only public key material and metadata are stored here.
+          Private keys never leave the device.
+        ar: >
+          بيانات اعتماد WebAuthn / FIDO2 المسجلة من قِبل المستخدم.
+          يتم تخزين المفتاح العام والبيانات الوصفية فقط.
+          لا تغادر المفاتيح الخاصة الجهاز أبدًا.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: '[]'
+      example: null
+      regExp: null
+    enum: null
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          credentialId:
+            type: string
+            description: Base64URL-encoded WebAuthn credential ID
+          publicKey:
+            type: string
+            description: COSE-encoded public key (Base64URL)
+          signCount:
+            type: number
+            description: Monotonic signature counter for cloning detection
+          deviceType:
+            type: string
+            nullable: true
+            enum:
+              - platform
+              - cross-platform
+          aaguid:
+            type: string
+            nullable: true
+            description: Authenticator AAGUID
+          friendlyName:
+            type: string
+            nullable: true
+            description: User-assigned label (e.g. "My iPhone")
+          transports:
+            type: array
+            nullable: true
+            items:
+              type: string
+              enum:
+                - usb
+                - nfc
+                - ble
+                - internal
+                - hybrid
+          registeredAt:
+            type: datetime
+          lastUsedAt:
+            type: datetime
+            nullable: true
+          revokedAt:
+            type: datetime
+            nullable: true
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: biometricCredentials
+      SECONDARY_CODE: webauthn-credentials
+      NAME_CODE: biometric-credentials
+      DESCRIPTION_CODE: fido2-webauthn-credentials
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: json
+      FORMAT: json-array
+      PATH: user.biometricCredentials
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: '[]'
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-public
+      USAGE: authentication,biometric,webauthn
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Biometric Credentials
+      ICON: fingerprint
+      ORDER: 48
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: biometricLastUsedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: clock
+    localization:
+      name:
+        en: Biometric Last Used At
+        ar: آخر استخدام للمصادقة البيومترية
+      description:
+        en: Timestamp of the most recent successful biometric (WebAuthn) authentication.
+        ar: توقيت آخر مصادقة بيومترية (WebAuthn) ناجحة.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-06-15T08:30:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: biometricLastUsedAt
+      SECONDARY_CODE: webauthn-last-used
+      NAME_CODE: biometric-last-used-at
+      DESCRIPTION_CODE: biometric-last-use-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: authentication
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.biometricLastUsedAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: authentication,biometric,audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Biometric Last Used At
+      ICON: clock
+      ORDER: 49
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Profile — Name (Multilingual)
+  # ---------------------------------------------------------
+
+  - name: firstName_en
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: First Name (English)
+        ar: الاسم الأول (إنجليزي)
+      description:
+        en: First name of the user in English.
+        ar: الاسم الأول للمستخدم باللغة الإنجليزية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: John
+      regExp: '^[a-zA-Z\s\-'']+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: firstName_en
+      SECONDARY_CODE: first-name-english
+      NAME_CODE: first-name-en
+      DESCRIPTION_CODE: first-name-english
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.firstName_en
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: First Name (English)
+      ICON: id-card
+      ORDER: 50
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: firstName_ar
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: First Name (Arabic)
+        ar: الاسم الأول (عربي)
+      description:
+        en: First name of the user in Arabic.
+        ar: الاسم الأول للمستخدم باللغة العربية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: جون
+      regExp: '^[\u0600-\u06FF\s\-]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: firstName_ar
+      SECONDARY_CODE: first-name-arabic
+      NAME_CODE: first-name-ar
+      DESCRIPTION_CODE: first-name-arabic
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.firstName_ar
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: First Name (Arabic)
+      ICON: id-card
+      ORDER: 51
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: firstName_fr
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: First Name (French)
+        ar: الاسم الأول (فرنسي)
+      description:
+        en: First name of the user in French.
+        ar: الاسم الأول للمستخدم باللغة الفرنسية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Jean
+      regExp: '^[a-zA-ZÀ-ÿ\s\-'']+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: firstName_fr
+      SECONDARY_CODE: first-name-french
+      NAME_CODE: first-name-fr
+      DESCRIPTION_CODE: first-name-french
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.firstName_fr
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: First Name (French)
+      ICON: id-card
+      ORDER: 52
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: firstName_tr
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: First Name (Turkish)
+        ar: الاسم الأول (تركي)
+      description:
+        en: First name of the user in Turkish.
+        ar: الاسم الأول للمستخدم باللغة التركية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Mehmet
+      regExp: '^[a-zA-ZğüşıöçĞÜŞİÖÇ\s\-]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: firstName_tr
+      SECONDARY_CODE: first-name-turkish
+      NAME_CODE: first-name-tr
+      DESCRIPTION_CODE: first-name-turkish
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.firstName_tr
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: First Name (Turkish)
+      ICON: id-card
+      ORDER: 53
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: firstName_de
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: First Name (German)
+        ar: الاسم الأول (ألماني)
+      description:
+        en: First name of the user in German.
+        ar: الاسم الأول للمستخدم باللغة الألمانية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Hans
+      regExp: '^[a-zA-ZäöüÄÖÜß\s\-]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: firstName_de
+      SECONDARY_CODE: first-name-german
+      NAME_CODE: first-name-de
+      DESCRIPTION_CODE: first-name-german
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.firstName_de
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: First Name (German)
+      ICON: id-card
+      ORDER: 54
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: firstName_es
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: First Name (Spanish)
+        ar: الاسم الأول (إسباني)
+      description:
+        en: First name of the user in Spanish.
+        ar: الاسم الأول للمستخدم باللغة الإسبانية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Carlos
+      regExp: '^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s\-]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: firstName_es
+      SECONDARY_CODE: first-name-spanish
+      NAME_CODE: first-name-es
+      DESCRIPTION_CODE: first-name-spanish
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.firstName_es
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: First Name (Spanish)
+      ICON: id-card
+      ORDER: 55
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  # Last Name — all 6 languages (same pattern as firstName_*)
+
+  - name: lastName_en
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: Last Name (English)
+        ar: اسم العائلة (إنجليزي)
+      description:
+        en: Last name of the user in English.
+        ar: اسم العائلة للمستخدم باللغة الإنجليزية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Doe
+      regExp: '^[a-zA-Z\s\-'']+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastName_en
+      SECONDARY_CODE: last-name-english
+      NAME_CODE: last-name-en
+      DESCRIPTION_CODE: last-name-english
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.lastName_en
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Name (English)
+      ICON: id-card
+      ORDER: 56
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lastName_ar
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: Last Name (Arabic)
+        ar: اسم العائلة (عربي)
+      description:
+        en: Last name of the user in Arabic.
+        ar: اسم العائلة للمستخدم باللغة العربية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: دو
+      regExp: '^[\u0600-\u06FF\s\-]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastName_ar
+      SECONDARY_CODE: last-name-arabic
+      NAME_CODE: last-name-ar
+      DESCRIPTION_CODE: last-name-arabic
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.lastName_ar
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Name (Arabic)
+      ICON: id-card
+      ORDER: 57
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lastName_fr
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: Last Name (French)
+        ar: اسم العائلة (فرنسي)
+      description:
+        en: Last name of the user in French.
+        ar: اسم العائلة للمستخدم باللغة الفرنسية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Dupont
+      regExp: '^[a-zA-ZÀ-ÿ\s\-'']+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastName_fr
+      SECONDARY_CODE: last-name-french
+      NAME_CODE: last-name-fr
+      DESCRIPTION_CODE: last-name-french
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.lastName_fr
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Name (French)
+      ICON: id-card
+      ORDER: 58
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lastName_tr
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: Last Name (Turkish)
+        ar: اسم العائلة (تركي)
+      description:
+        en: Last name of the user in Turkish.
+        ar: اسم العائلة للمستخدم باللغة التركية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Yılmaz
+      regExp: '^[a-zA-ZğüşıöçĞÜŞİÖÇ\s\-]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastName_tr
+      SECONDARY_CODE: last-name-turkish
+      NAME_CODE: last-name-tr
+      DESCRIPTION_CODE: last-name-turkish
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.lastName_tr
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Name (Turkish)
+      ICON: id-card
+      ORDER: 59
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lastName_de
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: Last Name (German)
+        ar: اسم العائلة (ألماني)
+      description:
+        en: Last name of the user in German.
+        ar: اسم العائلة للمستخدم باللغة الألمانية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Müller
+      regExp: '^[a-zA-ZäöüÄÖÜß\s\-]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastName_de
+      SECONDARY_CODE: last-name-german
+      NAME_CODE: last-name-de
+      DESCRIPTION_CODE: last-name-german
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.lastName_de
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Name (German)
+      ICON: id-card
+      ORDER: 60
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lastName_es
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+        en: Last Name (Spanish)
+        ar: اسم العائلة (إسباني)
+      description:
+        en: Last name of the user in Spanish.
+        ar: اسم العائلة للمستخدم باللغة الإسبانية.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: García
+      regExp: '^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s\-]+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastName_es
+      SECONDARY_CODE: last-name-spanish
+      NAME_CODE: last-name-es
+      DESCRIPTION_CODE: last-name-spanish
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.lastName_es
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 50
+      CONSTRAINTS: null
+      USAGE: profile,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Name (Spanish)
+      ICON: id-card
+      ORDER: 61
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  # Full Name — computed / stored per language (6 languages)
+
+  - name: fullName_en
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    isCalculated: true
+    icon: id-card
+    localization:
+      name:
+        en: Full Name (English)
+        ar: الاسم الكامل (إنجليزي)
+      description:
+        en: Computed or stored full name in English (firstName_en + lastName_en).
+        ar: الاسم الكامل المحسوب أو المخزن باللغة الإنجليزية.
+    length:
+      min: 1
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: John Doe
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: fullName_en
+      SECONDARY_CODE: full-name-english
+      NAME_CODE: full-name-en
+      DESCRIPTION_CODE: computed-full-name-english
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.fullName_en
+      EXPRESSION: 'CONCAT(firstName_en, '' '', lastName_en)'
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 100
+      CONSTRAINTS: indexed,computed
+      USAGE: profile,search,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Full Name (English)
+      ICON: id-card
+      ORDER: 62
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: fullName_ar
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    isCalculated: true
+    icon: id-card
+    localization:
+      name:
+        en: Full Name (Arabic)
+        ar: الاسم الكامل (عربي)
+      description:
+        en: Computed or stored full name in Arabic (firstName_ar + lastName_ar).
+        ar: الاسم الكامل المحسوب أو المخزن باللغة العربية.
+    length:
+      min: 1
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: جون دو
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: fullName_ar
+      SECONDARY_CODE: full-name-arabic
+      NAME_CODE: full-name-ar
+      DESCRIPTION_CODE: computed-full-name-arabic
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.fullName_ar
+      EXPRESSION: 'CONCAT(firstName_ar, '' '', lastName_ar)'
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 100
+      CONSTRAINTS: indexed,computed
+      USAGE: profile,search,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Full Name (Arabic)
+      ICON: id-card
+      ORDER: 63
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: fullName_fr
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    isCalculated: true
+    icon: id-card
+    localization:
+      name:
+        en: Full Name (French)
+        ar: الاسم الكامل (فرنسي)
+      description:
+        en: Computed or stored full name in French.
+        ar: الاسم الكامل المحسوب أو المخزن باللغة الفرنسية.
+    length:
+      min: 1
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Jean Dupont
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: fullName_fr
+      SECONDARY_CODE: full-name-french
+      NAME_CODE: full-name-fr
+      DESCRIPTION_CODE: computed-full-name-french
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.fullName_fr
+      EXPRESSION: 'CONCAT(firstName_fr, '' '', lastName_fr)'
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 100
+      CONSTRAINTS: indexed,computed
+      USAGE: profile,search,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Full Name (French)
+      ICON: id-card
+      ORDER: 64
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: fullName_tr
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    isCalculated: true
+    icon: id-card
+    localization:
+      name:
+        en: Full Name (Turkish)
+        ar: الاسم الكامل (تركي)
+      description:
+        en: Computed or stored full name in Turkish.
+        ar: الاسم الكامل المحسوب أو المخزن باللغة التركية.
+    length:
+      min: 1
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Mehmet Yılmaz
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: fullName_tr
+      SECONDARY_CODE: full-name-turkish
+      NAME_CODE: full-name-tr
+      DESCRIPTION_CODE: computed-full-name-turkish
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.fullName_tr
+      EXPRESSION: 'CONCAT(firstName_tr, '' '', lastName_tr)'
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 100
+      CONSTRAINTS: indexed,computed
+      USAGE: profile,search,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Full Name (Turkish)
+      ICON: id-card
+      ORDER: 65
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: fullName_de
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    isCalculated: true
+    icon: id-card
+    localization:
+      name:
+        en: Full Name (German)
+        ar: الاسم الكامل (ألماني)
+      description:
+        en: Computed or stored full name in German.
+        ar: الاسم الكامل المحسوب أو المخزن باللغة الألمانية.
+    length:
+      min: 1
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Hans Müller
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: fullName_de
+      SECONDARY_CODE: full-name-german
+      NAME_CODE: full-name-de
+      DESCRIPTION_CODE: computed-full-name-german
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.fullName_de
+      EXPRESSION: 'CONCAT(firstName_de, '' '', lastName_de)'
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 100
+      CONSTRAINTS: indexed,computed
+      USAGE: profile,search,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Full Name (German)
+      ICON: id-card
+      ORDER: 66
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: fullName_es
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    isCalculated: true
+    icon: id-card
+    localization:
+      name:
+        en: Full Name (Spanish)
+        ar: الاسم الكامل (إسباني)
+      description:
+        en: Computed or stored full name in Spanish.
+        ar: الاسم الكامل المحسوب أو المخزن باللغة الإسبانية.
+    length:
+      min: 1
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: Carlos García
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: fullName_es
+      SECONDARY_CODE: full-name-spanish
+      NAME_CODE: full-name-es
+      DESCRIPTION_CODE: computed-full-name-spanish
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: varchar
+      PATH: user.fullName_es
+      EXPRESSION: 'CONCAT(firstName_es, '' '', lastName_es)'
+      ENUM: null
+      DEFAULT: null
+      MIN: 1
+      MAX: 100
+      CONSTRAINTS: indexed,computed
+      USAGE: profile,search,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Full Name (Spanish)
+      ICON: id-card
+      ORDER: 67
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Profile — Media
+  # ---------------------------------------------------------
+
+  - name: avatarUrl
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: image
+    localization:
+      name:
+        en: Avatar URL
+        ar: رابط الصورة الرمزية
+      description:
+        en: URL of the user's profile picture (square thumbnail).
+        ar: رابط صورة الملف الشخصي للمستخدم (صورة مصغرة مربعة).
+    length:
+      min: null
+      max: 2048
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 'https://cdn.example.com/avatars/user-12345.jpg'
+      regExp: '^https?://.+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: avatarUrl
+      SECONDARY_CODE: profile-picture-url
+      NAME_CODE: avatar-url
+      DESCRIPTION_CODE: user-avatar-url
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: url
+      PATH: user.avatarUrl
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 2048
+      CONSTRAINTS: null
+      USAGE: profile,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Avatar URL
+      ICON: image
+      ORDER: 68
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: thumbnailUrl
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: image
+    localization:
+      name:
+        en: Thumbnail URL
+        ar: رابط الصورة المصغرة
+      description:
+        en: URL of a small thumbnail version of the user's profile image.
+        ar: رابط النسخة المصغرة من صورة الملف الشخصي للمستخدم.
+    length:
+      min: null
+      max: 2048
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 'https://cdn.example.com/avatars/user-12345-thumb.jpg'
+      regExp: '^https?://.+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: thumbnailUrl
+      SECONDARY_CODE: thumb-url
+      NAME_CODE: thumbnail-url
+      DESCRIPTION_CODE: user-thumbnail-url
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: url
+      PATH: user.thumbnailUrl
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 2048
+      CONSTRAINTS: null
+      USAGE: profile,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Thumbnail URL
+      ICON: image
+      ORDER: 69
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: coverImageUrl
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: image
+    localization:
+      name:
+        en: Cover Image URL
+        ar: رابط صورة الغلاف
+      description:
+        en: URL of the user's profile cover (banner) image.
+        ar: رابط صورة الغلاف (البانر) للملف الشخصي للمستخدم.
+    length:
+      min: null
+      max: 2048
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 'https://cdn.example.com/covers/user-12345-cover.jpg'
+      regExp: '^https?://.+$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: coverImageUrl
+      SECONDARY_CODE: banner-url
+      NAME_CODE: cover-image-url
+      DESCRIPTION_CODE: user-cover-image-url
+      STATUS_ID: active
+      CATEGORY_ID: profile
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: url
+      PATH: user.coverImageUrl
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 2048
+      CONSTRAINTS: null
+      USAGE: profile,display
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Cover Image URL
+      ICON: image
+      ORDER: 70
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Profile — Preferences
+  # ---------------------------------------------------------
+
+  - name: preferredLanguage
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: language
+    localization:
+      name:
+        en: Preferred Language
+        ar: اللغة المفضلة
+      description:
+        en: BCP-47 language tag for the user's preferred UI language (e.g. en, ar, fr).
+        ar: رمز اللغة BCP-47 للغة واجهة المستخدم المفضلة (مثل en، ar، fr).
+    length:
+      min: 2
+      max: 10
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: en
+      example: ar
+      regExp: '^[a-z]{2}(-[A-Z]{2})?$'
+    enum:
+      - en
+      - ar
+      - fr
+      - tr
+      - de
+      - es
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: preferredLanguage
+      SECONDARY_CODE: ui-language
+      NAME_CODE: preferred-language
+      DESCRIPTION_CODE: preferred-ui-language
+      STATUS_ID: active
+      CATEGORY_ID: preferences
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: bcp47
+      PATH: user.preferredLanguage
+      EXPRESSION: null
+      ENUM: en,ar,fr,tr,de,es
+      DEFAULT: en
+      MIN: 2
+      MAX: 10
+      CONSTRAINTS: null
+      USAGE: localization,preferences
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Preferred Language
+      ICON: language
+      ORDER: 71
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: preferredTheme
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: palette
+    localization:
+      name:
+        en: Preferred Theme
+        ar: السمة المفضلة
+      description:
+        en: UI theme preference of the user.
+        ar: تفضيل سمة واجهة المستخدم.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: system
+      example: dark
+      regExp: null
+    enum:
+      - light
+      - dark
+      - system
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: preferredTheme
+      SECONDARY_CODE: ui-theme
+      NAME_CODE: preferred-theme
+      DESCRIPTION_CODE: preferred-ui-theme
+      STATUS_ID: active
+      CATEGORY_ID: preferences
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: enum
+      PATH: user.preferredTheme
+      EXPRESSION: null
+      ENUM: light,dark,system
+      DEFAULT: system
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: preferences,ui
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Preferred Theme
+      ICON: palette
+      ORDER: 72
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: timezone
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: clock
+    localization:
+      name:
+        en: Timezone
+        ar: المنطقة الزمنية
+      description:
+        en: IANA timezone identifier (e.g. Asia/Riyadh, Europe/Paris).
+        ar: معرّف المنطقة الزمنية IANA (مثل Asia/Riyadh، Europe/Paris).
+    length:
+      min: null
+      max: 64
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: UTC
+      example: Asia/Riyadh
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: timezone
+      SECONDARY_CODE: tz
+      NAME_CODE: timezone
+      DESCRIPTION_CODE: iana-timezone
+      STATUS_ID: active
+      CATEGORY_ID: preferences
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: iana-timezone
+      PATH: user.timezone
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: UTC
+      MIN: null
+      MAX: 64
+      CONSTRAINTS: null
+      USAGE: preferences,localization
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Timezone
+      ICON: clock
+      ORDER: 73
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # State & Security
+  # ---------------------------------------------------------
+
+  - name: state
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: circle-dot
+    localization:
+      name:
+        en: State
+        ar: الحالة
+      description:
+        en: Current lifecycle state of the user account.
+        ar: الحالة الدورية الحالية لحساب المستخدم.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: created
+      example: active
+      regExp: null
+    enum:
+      - created
+      - pending-verification
+      - pending-approval
+      - active
+      - suspended
+      - locked
+      - inactive
+      - deleted
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: state
+      SECONDARY_CODE: account-state
+      NAME_CODE: state
+      DESCRIPTION_CODE: account-lifecycle-state
+      STATUS_ID: active
+      CATEGORY_ID: security
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: enum
+      PATH: user.state
+      EXPRESSION: null
+      ENUM: created,pending-verification,pending-approval,active,suspended,locked,inactive,deleted
+      DEFAULT: created
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-null,indexed
+      USAGE: lifecycle,access-control
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: State
+      ICON: circle-dot
+      ORDER: 74
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: failedLoginAttempts
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: shield-exclamation
+    localization:
+      name:
+        en: Failed Login Attempts
+        ar: محاولات تسجيل الدخول الفاشلة
+      description:
+        en: Counter of consecutive failed login attempts. Reset on successful login.
+        ar: عداد محاولات تسجيل الدخول الفاشلة المتتالية. يُعاد ضبطه عند تسجيل الدخول بنجاح.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: 0
+      max: 100
+      default: 0
+      example: 3
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: failedLoginAttempts
+      SECONDARY_CODE: login-fail-count
+      NAME_CODE: failed-login-attempts
+      DESCRIPTION_CODE: failed-login-attempts-counter
+      STATUS_ID: active
+      CATEGORY_ID: security
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: number
+      FORMAT: int
+      PATH: user.failedLoginAttempts
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: 0
+      MIN: 0
+      MAX: 100
+      CONSTRAINTS: not-null
+      USAGE: security,brute-force-protection
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Failed Login Attempts
+      ICON: shield-exclamation
+      ORDER: 75
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lockedUntil
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: lock-clock
+    localization:
+      name:
+        en: Locked Until
+        ar: مقفل حتى
+      description:
+        en: Datetime until which the account is temporarily locked due to failed login attempts.
+        ar: التاريخ والوقت الذي يظل فيه الحساب مقفلاً مؤقتًا بسبب محاولات تسجيل الدخول الفاشلة.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-01-15T11:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lockedUntil
+      SECONDARY_CODE: lock-expiry
+      NAME_CODE: locked-until
+      DESCRIPTION_CODE: account-lock-expiry
+      STATUS_ID: active
+      CATEGORY_ID: security
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.lockedUntil
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: security,brute-force-protection
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Locked Until
+      ICON: lock-clock
+      ORDER: 76
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: suspensionReason
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: info-circle
+    localization:
+      name:
+        en: Suspension Reason
+        ar: سبب التعليق
+      description:
+        en: Administrative reason recorded when the account is suspended or banned.
+        ar: السبب الإداري المسجل عند تعليق الحساب أو حظره.
+    length:
+      min: null
+      max: 500
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 'Violation of terms of service section 4.2'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: suspensionReason
+      SECONDARY_CODE: ban-reason
+      NAME_CODE: suspension-reason
+      DESCRIPTION_CODE: account-suspension-reason
+      STATUS_ID: active
+      CATEGORY_ID: security
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: text
+      PATH: user.suspensionReason
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 500
+      CONSTRAINTS: null
+      USAGE: security,moderation,audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Suspension Reason
+      ICON: info-circle
+      ORDER: 77
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lastLoginAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: clock
+    localization:
+      name:
+        en: Last Login At
+        ar: آخر تسجيل دخول
+      description:
+        en: Timestamp of the user's most recent successful login.
+        ar: توقيت آخر تسجيل دخول ناجح للمستخدم.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-06-01T08:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastLoginAt
+      SECONDARY_CODE: last-sign-in
+      NAME_CODE: last-login-at
+      DESCRIPTION_CODE: last-successful-login-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: security
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.lastLoginAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: null
+      USAGE: security,audit,session
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Login At
+      ICON: clock
+      ORDER: 78
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lastLoginIp
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: network
+    localization:
+      name:
+        en: Last Login IP
+        ar: عنوان IP لآخر تسجيل دخول
+      description:
+        en: IPv4 or IPv6 address from which the user last logged in.
+        ar: عنوان IPv4 أو IPv6 الذي سجّل المستخدم منه الدخول آخر مرة.
+    length:
+      min: null
+      max: 45
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '192.168.1.1'
+      regExp: '^(\d{1,3}\.){3}\d{1,3}$|^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$'
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastLoginIp
+      SECONDARY_CODE: last-ip-address
+      NAME_CODE: last-login-ip
+      DESCRIPTION_CODE: last-login-ip-address
+      STATUS_ID: active
+      CATEGORY_ID: security
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: ipv4-or-ipv6
+      PATH: user.lastLoginIp
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: 45
+      CONSTRAINTS: not-public
+      USAGE: security,audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Login IP
+      ICON: network
+      ORDER: 79
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: lastLoginMethod
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: key
+    localization:
+      name:
+        en: Last Login Method
+        ar: طريقة آخر تسجيل دخول
+      description:
+        en: Authentication method used during the most recent successful login.
+        ar: طريقة المصادقة المستخدمة في آخر تسجيل دخول ناجح.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: password
+      regExp: null
+    enum:
+      - password
+      - otp-sms
+      - otp-email
+      - otp-voice
+      - magic-link
+      - api-key
+      - social-google
+      - social-facebook
+      - social-twitter-x
+      - social-github
+      - social-linkedin
+      - social-apple
+      - social-microsoft
+      - social-slack
+      - social-discord
+      - biometric
+      - totp
+      - backup-code
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: lastLoginMethod
+      SECONDARY_CODE: last-auth-method
+      NAME_CODE: last-login-method
+      DESCRIPTION_CODE: last-authentication-method
+      STATUS_ID: active
+      CATEGORY_ID: security
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: string
+      FORMAT: enum
+      PATH: user.lastLoginMethod
+      EXPRESSION: null
+      ENUM: >-
+        password,otp-sms,otp-email,otp-voice,magic-link,api-key,
+        social-google,social-facebook,social-twitter-x,social-github,
+        social-linkedin,social-apple,social-microsoft,social-slack,
+        social-discord,biometric,totp,backup-code
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-public
+      USAGE: security,audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Last Login Method
+      ICON: key
+      ORDER: 80
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  # ---------------------------------------------------------
+  # Multi-Tenancy
+  # ---------------------------------------------------------
+
+  - name: tenantId
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: false
+    icon: building
+    localization:
+      name:
+        en: Tenant ID
+        ar: معرف المستأجر
+      description:
+        en: Reference to the tenant this user belongs to. Null for super-admin users.
+        ar: مرجع إلى المستأجر الذي ينتمي إليه المستخدم. فارغ للمستخدمين المشرفين الرئيسيين.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 101
+      regExp: '^[0-9]+$'
+    enum: null
+    foreignKey:
+      entity: tenant
+      attribute: id
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: tenantId
+      SECONDARY_CODE: tenant-ref
+      NAME_CODE: tenant-id
+      DESCRIPTION_CODE: tenant-reference
+      STATUS_ID: active
+      CATEGORY_ID: tenancy
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: number
+      FORMAT: int64
+      PATH: user.tenantId
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: indexed,foreign-key
+      USAGE: tenancy,access-control
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Tenant ID
+      ICON: building
+      ORDER: 81
+      IS_PUBLIC: false
+      LOOKUP: tenant.id
+      DEPTH: 1
+
+  # ---------------------------------------------------------
+  # Audit
+  # ---------------------------------------------------------
+
+  - code: createdBy
+    entity: user
+    feature: audit
+    isValueObject: false
+    type: number
+    isIdentifier: false
+    isActive: true
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPartisioned: false
+    view:
+      isPublic: false
+      order: 82
+      depth: 30
+      scope: [details, documentation]
+    icon: user-plus
+    localization:
+      name:
+        en: Created By
+        ar: أنشئ بواسطة
+      description:
+        en: Identifier of the user who created this account.
+        ar: معرف المستخدم الذي أنشأ هذا الحساب.
+    length:
+      min: null
+      max: 19
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: 9999999999999999999
+      default: null
+      example: 1
+      regExp: '^[0-9]+$'
+      enum: null
+      lookup:
+        entity: user
+        attribute: id
+    
+
+
+
+  - name: createdAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: calendar
+    localization:
+      name:
+        en: Created At
+        ar: تاريخ الإنشاء
+      description:
+        en: Timestamp when the user account was created.
+        ar: الطابع الزمني عندما تم إنشاء حساب المستخدم.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: now
+      example: '2024-01-01T12:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: createdAt
+      SECONDARY_CODE: creation-timestamp
+      NAME_CODE: created-at
+      DESCRIPTION_CODE: account-creation-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: audit
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.createdAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: now
+      MIN: null
+      MAX: null
+      CONSTRAINTS: not-null,indexed
+      USAGE: audit
+      MIN_OCCURS: 1
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Created At
+      ICON: calendar
+      ORDER: 83
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: updatedBy
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: false
+    icon: user-edit
+    localization:
+      name:
+        en: Updated By
+        ar: عُدِّل بواسطة
+      description:
+        en: Identifier of the user who last updated this account.
+        ar: معرف المستخدم الذي قام بتحديث هذا الحساب آخر مرة.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 1
+      regExp: '^[0-9]+$'
+    enum: null
+    foreignKey:
+      entity: user
+      attribute: id
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: updatedBy
+      SECONDARY_CODE: updated-by-user
+      NAME_CODE: updated-by
+      DESCRIPTION_CODE: updater-user-id
+      STATUS_ID: active
+      CATEGORY_ID: audit
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: number
+      FORMAT: int64
+      PATH: user.updatedBy
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: indexed,foreign-key
+      USAGE: audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Updated By
+      ICON: user-edit
+      ORDER: 84
+      IS_PUBLIC: false
+      LOOKUP: user.id
+      DEPTH: 1
+
+  - name: updatedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: calendar
+    localization:
+      name:
+        en: Updated At
+        ar: تاريخ التعديل
+      description:
+        en: Timestamp when the user account was last updated.
+        ar: الطابع الزمني عندما تم تحديث حساب المستخدم آخر مرة.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-06-01T10:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: updatedAt
+      SECONDARY_CODE: modification-timestamp
+      NAME_CODE: updated-at
+      DESCRIPTION_CODE: last-update-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: audit
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.updatedAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: indexed
+      USAGE: audit
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Updated At
+      ICON: calendar
+      ORDER: 85
+      IS_PUBLIC: true
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: deletedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: false
+    icon: calendar-x
+    localization:
+      name:
+        en: Deleted At
+        ar: تاريخ الحذف
+      description:
+        en: Timestamp when the user account was soft-deleted.
+        ar: الطابع الزمني عندما تم حذف حساب المستخدم (حذف ناعم).
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: '2024-09-01T00:00:00Z'
+      regExp: null
+    enum: null
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: deletedAt
+      SECONDARY_CODE: soft-delete-timestamp
+      NAME_CODE: deleted-at
+      DESCRIPTION_CODE: soft-delete-timestamp
+      STATUS_ID: active
+      CATEGORY_ID: audit
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: datetime
+      FORMAT: iso8601
+      PATH: user.deletedAt
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: indexed,not-public
+      USAGE: audit,soft-delete
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Deleted At
+      ICON: calendar-x
+      ORDER: 86
+      IS_PUBLIC: false
+      LOOKUP: null
+      DEPTH: 0
+
+  - name: deletedBy
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: false
+    icon: user-minus
+    localization:
+      name:
+        en: Deleted By
+        ar: حُذف بواسطة
+      description:
+        en: Identifier of the user who soft-deleted this account.
+        ar: معرف المستخدم الذي قام بحذف هذا الحساب (حذف ناعم).
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 1
+      regExp: '^[0-9]+$'
+    enum: null
+    foreignKey:
+      entity: user
+      attribute: id
+    parameters:
+      ID: null
+      PARENT_ID: null
+      CODE: deletedBy
+      SECONDARY_CODE: deleted-by-user
+      NAME_CODE: deleted-by
+      DESCRIPTION_CODE: deleter-user-id
+      STATUS_ID: active
+      CATEGORY_ID: audit
+      DATA_SOURCE_ID: null
+      ENTITY_ID: user
+      SCHEMA_ID: null
+      TYPE: number
+      FORMAT: int64
+      PATH: user.deletedBy
+      EXPRESSION: null
+      ENUM: null
+      DEFAULT: null
+      MIN: null
+      MAX: null
+      CONSTRAINTS: indexed,foreign-key,not-public
+      USAGE: audit,soft-delete
+      MIN_OCCURS: 0
+      MAX_OCCURS: 1
+      CREATED_BY_ID: null
+      CREATED_AT: null
+      UPDATED_BY_ID: null
+      UPDATED_AT: null
+      REF_PARAMETER_ID: null
+      NAME: Deleted By
+      ICON: user-minus
+      ORDER: 87
+      IS_PUBLIC: false
+      LOOKUP: user.id
+      DEPTH: 1
+

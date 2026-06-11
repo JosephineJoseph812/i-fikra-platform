@@ -1,0 +1,3370 @@
+
+# =========================================================
+# Identifiers 
+# =========================================================
+
+# ---------------------------------------------------------
+# System Identifiers 
+# ---------------------------------------------------------
+- code: id
+  entity: user
+  feature: system
+  isValueObject: false
+  type: number
+  isIdentifier: true
+  isActive: true
+  isNullable: false
+  isUnique: true
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 1
+    depth: 10
+    scope: [select, list, view, details, admin, doc]
+  icon: hashtag
+  localization:
+    name:
+      en: ID
+      ar: المعرف
+    description:
+      en: Unique identifier of the user.
+      ar: المعرف الفريد للمستخدم.
+  length:
+    min: null
+    max: 19
+  occurs:
+    enabled: true
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: null
+    example: 1001
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup: null
+
+- code: code
+  entity: user
+  feature: system
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: true
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 2
+    depth: 40
+    scope: [details, admin, doc]
+  icon: barcode
+  localization:
+    name:
+      en: Code
+      ar: الرمز
+    description:
+      en: Unique short code representing the user.
+      ar: رمز قصير فريد يمثل المستخدم.
+  length:
+    min: 2
+    max: 30
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: USR-001
+    regExp: '^[A-Za-z0-9_-]+$'
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# App Identifiers
+# --------------------------------------------------------- 
+
+- code: username
+  entity: user
+  feature: identity
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: true
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 3
+    depth: 10
+    scope: [select, list, view, details, admin, doc]
+  icon: at-sign
+  localization:
+    name:
+      en: Username
+      ar: اسم المستخدم
+    description:
+      en: Unique username used for login.
+      ar: اسم المستخدم الفريد المستخدم لتسجيل الدخول.
+  length:
+    min: 3
+    max: 50
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: johndoe
+    regExp: '^[a-zA-Z0-9._-]+$'
+    enum: null
+    lookup: null
+
+- code: email
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: true
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 11
+    depth: 10
+    scope: [list, view, details, admin, doc]
+  icon: mail
+  localization:
+    name:
+      en: Email
+      ar: البريد الإلكتروني
+    description:
+      en: Primary email address of the user.
+      ar: عنوان البريد الإلكتروني الأساسي للمستخدم.
+  length:
+    min: 5
+    max: 255
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: user@example.com
+    regExp: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+    enum: null
+    lookup: null
+
+- code: phone
+  entity: user
+  feature: contact
+  isValueObject: true
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 16
+    depth: 10
+    scope: [list, view, details, admin, doc]
+  icon: phone
+  localization:
+    name:
+      en: Phone
+      ar: رقم الهاتف
+    description:
+      en: Primary phone number of the user.
+      ar: رقم الهاتف الأساسي للمستخدم.
+  length:
+    min: 7
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "+966500000000"
+    regExp: '^\+?[0-9]{7,20}$'
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Official Identifiers
+# --------------------------------------------------------- 
+
+- code: nationalIdNumber
+  entity: user
+  feature: identity
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: true
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 4
+    depth: 20
+    scope: [details, admin, doc]
+  icon: id-card
+  localization:
+    name:
+      en: National ID
+      ar: الهوية الوطنية
+    description:
+      en: Government-issued national identification number.
+      ar: رقم الهوية الوطنية الصادر من الحكومة.
+  length:
+    min: 5
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "1234567890"
+    regExp: '^[A-Za-z0-9]+$'
+    enum: null
+    lookup: null
+
+- code: residencePermitNumber
+  entity: user
+  feature: identity
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: true
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 4
+    depth: 20
+    scope: [details, admin, doc]
+  icon: id-card
+  localization:
+    name:
+      en: National ID
+      ar: الهوية الوطنية
+    description:
+      en: Government-issued national identification number.
+      ar: رقم الهوية الوطنية الصادر من الحكومة.
+  length:
+    min: 5
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "1234567890"
+    regExp: '^[A-Za-z0-9]+$'
+    enum: null
+    lookup: null
+
+- code: passportNumber
+  entity: user
+  feature: identity
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: true
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 5
+    depth: 20
+    scope: [details, admin, doc]
+  icon: book-open
+  localization:
+    name:
+      en: Passport Number
+      ar: رقم جواز السفر
+    description:
+      en: Government-issued passport number.
+      ar: رقم جواز السفر الصادر من الحكومة.
+  length:
+    min: 5
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "A12345678"
+    regExp: '^[A-Za-z0-9]+$'
+    enum: null
+    lookup: null
+
+
+# =========================================================
+# Authentication Methods
+# =========================================================
+
+# ---------------------------------------------------------
+# Identifiier & Password Authentication
+# ---------------------------------------------------------
+
+- code: passwordHash
+  entity: user
+  feature: security
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 30
+    depth: 40
+    scope: [doc]
+  icon: lock
+  localization:
+    name:
+      en: Password Hash
+      ar: تجزئة كلمة المرور
+    description:
+      en: Hashed representation of the user password.
+      ar: التمثيل المشفر لكلمة مرور المستخدم.
+  length:
+    min: 60
+    max: 255
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "$2b$10$abcdefghij1234567890"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: passwordChangedAt
+  entity: user
+  feature: security
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 31
+    depth: 30
+    scope: [details, admin, doc]
+  icon: clock
+  localization:
+    name:
+      en: Password Changed At
+      ar: تاريخ تغيير كلمة المرور
+    description:
+      en: Date and time when the password was last changed.
+      ar: تاريخ ووقت آخر تغيير لكلمة المرور.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-03-15T14:30:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: passwordResetToken
+  entity: user
+  feature: security
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 32
+    depth: 40
+    scope: [doc]
+  icon: key
+  localization:
+    name:
+      en: Password Reset Token
+      ar: رمز إعادة تعيين كلمة المرور
+    description:
+      en: Token used to reset the user password.
+      ar: الرمز المستخدم لإعادة تعيين كلمة مرور المستخدم.
+  length:
+    min: 10
+    max: 255
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "abc123resettoken"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: passwordResetTokenExpiresAt
+  entity: user
+  feature: security
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 33
+    depth: 40
+    scope: [doc]
+  icon: clock
+  localization:
+    name:
+      en: Password Reset Token Expires At
+      ar: تاريخ انتهاء رمز إعادة التعيين
+    description:
+      en: Expiration date and time of the password reset token.
+      ar: تاريخ ووقت انتهاء صلاحية رمز إعادة تعيين كلمة المرور.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-03-16T14:30:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Social Media Authentication
+# ---------------------------------------------------------
+
+- code: socialMediaEnabled
+  entity: user
+  feature: security
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 34
+    depth: 20
+    scope: [details, admin, config, doc]
+  icon: shield
+  localization:
+    name:
+      en: MFA Enabled
+      ar: المصادقة الثنائية مفعلة
+    description:
+      en: Whether multi-factor authentication is enabled.
+      ar: ما إذا كانت المصادقة متعددة العوامل مفعلة.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: true
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: socialProviders
+  entity: user
+  feature: security
+  isValueObject: false
+  type: json
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 42
+    depth: 30
+    scope: [details, admin, doc]
+  icon: share-2
+  localization:
+    name:
+      en: Social Providers
+      ar: مزودو تسجيل الدخول الاجتماعي
+    description:
+      en: List of linked social authentication providers.
+      ar: قائمة بمزودي المصادقة الاجتماعية المرتبطة.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: '[{"provider":"google","providerId":"123"}]'
+    regExp: null
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Multi-Factor Authentication
+# ---------------------------------------------------------
+
+- code: mfaEnabled
+  entity: user
+  feature: security
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 34
+    depth: 20
+    scope: [details, admin, config, doc]
+  icon: shield
+  localization:
+    name:
+      en: MFA Enabled
+      ar: المصادقة الثنائية مفعلة
+    description:
+      en: Whether multi-factor authentication is enabled.
+      ar: ما إذا كانت المصادقة متعددة العوامل مفعلة.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: true
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: mfaMethod
+  entity: user
+  feature: security
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 35
+    depth: 20
+    scope: [details, admin, config, doc]
+  icon: smartphone
+  localization:
+    name:
+      en: MFA Method
+      ar: طريقة المصادقة الثنائية
+    description:
+      en: Method used for multi-factor authentication.
+      ar: الطريقة المستخدمة للمصادقة متعددة العوامل.
+  length:
+    min: 2
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "totp"
+    regExp: null
+    enum: [totp, sms, email, authenticator]
+    lookup: null
+
+- code: mfaSecret
+  entity: user
+  feature: security
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 36
+    depth: 40
+    scope: [doc]
+  icon: key
+  localization:
+    name:
+      en: MFA Secret
+      ar: سر المصادقة الثنائية
+    description:
+      en: Secret key used for TOTP-based MFA.
+      ar: المفتاح السري المستخدم للمصادقة الثنائية المستندة إلى TOTP.
+  length:
+    min: 16
+    max: 255
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "JBSWY3DPEHPK3PXP"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: mfaSecretVerified
+  entity: user
+  feature: security
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 37
+    depth: 30
+    scope: [admin, doc]
+  icon: check-circle
+  localization:
+    name:
+      en: MFA Secret Verified
+      ar: تم التحقق من سر المصادقة
+    description:
+      en: Whether the MFA secret has been verified by the user.
+      ar: ما إذا تم التحقق من سر المصادقة من قبل المستخدم.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: true
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: mfaBackupCodes
+  entity: user
+  feature: security
+  isValueObject: false
+  type: json
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 38
+    depth: 40
+    scope: [doc]
+  icon: archive
+  localization:
+    name:
+      en: MFA Backup Codes
+      ar: رموز احتياطية للمصادقة
+    description:
+      en: Backup codes for account recovery when MFA device is unavailable.
+      ar: رموز احتياطية لاستعادة الحساب عند عدم توفر جهاز المصادقة.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: '["ABC123","DEF456","GHI789"]'
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: mfaRecoveryEmail
+  entity: user
+  feature: security
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 39
+    depth: 30
+    scope: [details, admin, doc]
+  icon: mail
+  localization:
+    name:
+      en: MFA Recovery Email
+      ar: بريد استعادة المصادقة
+    description:
+      en: Email address used for MFA recovery.
+      ar: عنوان البريد الإلكتروني المستخدم لاستعادة المصادقة الثنائية.
+  length:
+    min: 5
+    max: 255
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: recovery@example.com
+    regExp: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+    enum: null
+    lookup: null
+
+- code: mfaEnrolledAt
+  entity: user
+  feature: security
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 40
+    depth: 30
+    scope: [admin, doc]
+  icon: calendar
+  localization:
+    name:
+      en: MFA Enrolled At
+      ar: تاريخ تسجيل المصادقة
+    description:
+      en: Date and time when MFA was enrolled.
+      ar: تاريخ ووقت تسجيل المصادقة الثنائية.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-02-01T09:00:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: mfaLastUsedAt
+  entity: user
+  feature: security
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 41
+    depth: 30
+    scope: [admin, doc]
+  icon: clock
+  localization:
+    name:
+      en: MFA Last Used At
+      ar: آخر استخدام للمصادقة
+    description:
+      en: Date and time when MFA was last used.
+      ar: تاريخ ووقت آخر استخدام للمصادقة الثنائية.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-05-20T08:30:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Biometric Authentication
+# ---------------------------------------------------------
+
+- code: biometricEnabled
+  entity: user
+  feature: security
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 43
+    depth: 30
+    scope: [details, admin, config, doc]
+  icon: fingerprint
+  localization:
+    name:
+      en: Biometric Enabled
+      ar: القياسات الحيوية مفعلة
+    description:
+      en: Whether biometric authentication is enabled.
+      ar: ما إذا كانت المصادقة بالقياسات الحيوية مفعلة.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: false
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: biometricCredentials
+  entity: user
+  feature: security
+  isValueObject: false
+  type: json
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 44
+    depth: 40
+    scope: [doc]
+  icon: fingerprint
+  localization:
+    name:
+      en: Biometric Credentials
+      ar: بيانات اعتماد القياسات الحيوية
+    description:
+      en: Stored biometric credential data.
+      ar: بيانات اعتماد القياسات الحيوية المخزنة.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: '[{"credentialId":"abc","publicKey":"xyz"}]'
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: biometricLastUsedAt
+  entity: user
+  feature: security
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 45
+    depth: 30
+    scope: [admin, doc]
+  icon: clock
+  localization:
+    name:
+      en: Biometric Last Used At
+      ar: آخر استخدام للقياسات الحيوية
+    description:
+      en: Date and time when biometric authentication was last used.
+      ar: تاريخ ووقت آخر استخدام للمصادقة بالقياسات الحيوية.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-05-19T12:00:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+# =========================================================
+# Security
+# =========================================================
+
+# ---------------------------------------------------------
+# Login Security
+# ---------------------------------------------------------
+- code: failedLoginAttempts
+  entity: user
+  feature: security
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 70
+    depth: 30
+    scope: [admin, doc]
+  icon: alert-triangle
+  localization:
+    name:
+      en: Failed Login Attempts
+      ar: محاولات تسجيل الدخول الفاشلة
+    description:
+      en: Number of consecutive failed login attempts.
+      ar: عدد محاولات تسجيل الدخول الفاشلة المتتالية.
+  length:
+    min: null
+    max: 5
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: 0
+    max: 99999
+    default: 0
+    example: 0
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup: null
+
+- code: lastLoginAt
+  entity: user
+  feature: security
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 73
+    depth: 20
+    scope: [details, admin, doc]
+  icon: log-in
+  localization:
+    name:
+      en: Last Login At
+      ar: آخر تسجيل دخول
+    description:
+      en: Date and time of the last successful login.
+      ar: تاريخ ووقت آخر تسجيل دخول ناجح.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-05-20T10:15:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: lastLoginIp
+  entity: user
+  feature: security
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 74
+    depth: 30
+    scope: [admin, doc]
+  icon: wifi
+  localization:
+    name:
+      en: Last Login IP
+      ar: عنوان IP لآخر تسجيل دخول
+    description:
+      en: IP address of the last successful login.
+      ar: عنوان IP لآخر تسجيل دخول ناجح.
+  length:
+    min: 7
+    max: 45
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "192.168.1.1"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: lastLoginMethod
+  entity: user
+  feature: security
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 75
+    depth: 30
+    scope: [admin, doc]
+  icon: log-in
+  localization:
+    name:
+      en: Last Login Method
+      ar: طريقة آخر تسجيل دخول
+    description:
+      en: Authentication method used in the last login.
+      ar: طريقة المصادقة المستخدمة في آخر تسجيل دخول.
+  length:
+    min: 2
+    max: 30
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "password"
+    regExp: null
+    enum: [password, social, mfa, biometric, sso, magic_link]
+    lookup: null      
+
+# ---------------------------------------------------------
+# life cycle security
+# ---------------------------------------------------------
+- code: lockedUntil
+  entity: user
+  feature: security
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 71
+    depth: 30
+    scope: [admin, doc]
+  icon: lock
+  localization:
+    name:
+      en: Locked Until
+      ar: مقفل حتى
+    description:
+      en: Date and time until which the account is locked.
+      ar: التاريخ والوقت الذي سيظل الحساب مقفلاً حتى بلوغه.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-05-20T12:00:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: suspensionReason
+  entity: user
+  feature: security
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 72
+    depth: 30
+    scope: [admin, doc]
+  icon: alert-circle
+  localization:
+    name:
+      en: Suspension Reason
+      ar: سبب التعليق
+    description:
+      en: Reason for account suspension.
+      ar: سبب تعليق الحساب.
+  length:
+    min: 1
+    max: 500
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "Violated terms of service"
+    regExp: null
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Audit
+# ---------------------------------------------------------
+
+- code: createdBy
+  entity: user
+  feature: audit
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 80
+    depth: 30
+    scope: [details, admin, doc]
+  icon: user-plus
+  localization:
+    name:
+      en: Created By
+      ar: أنشئ بواسطة
+    description:
+      en: Identifier of the user who created this account.
+      ar: معرف المستخدم الذي أنشأ هذا الحساب.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: 9999999999999999999
+    default: null
+    example: 1
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: user
+      attribute: id
+
+- code: createdAt
+  entity: user
+  feature: audit
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 81
+    depth: 20
+    scope: [details, admin, doc]
+  icon: calendar-plus
+  localization:
+    name:
+      en: Created At
+      ar: تاريخ الإنشاء
+    description:
+      en: Date and time when the user record was created.
+      ar: تاريخ ووقت إنشاء سجل المستخدم.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-01-01T08:00:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: updatedBy
+  entity: user
+  feature: audit
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 82
+    depth: 30
+    scope: [details, admin, doc]
+  icon: user-check
+  localization:
+    name:
+      en: Updated By
+      ar: عُدّل بواسطة
+    description:
+      en: Identifier of the user who last updated this account.
+      ar: معرف المستخدم الذي قام بآخر تحديث لهذا الحساب.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: 9999999999999999999
+    default: null
+    example: 2
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: user
+      attribute: id
+
+- code: updatedAt
+  entity: user
+  feature: audit
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 83
+    depth: 20
+    scope: [details, admin, doc]
+  icon: calendar
+  localization:
+    name:
+      en: Updated At
+      ar: تاريخ التحديث
+    description:
+      en: Date and time of the last update.
+      ar: تاريخ ووقت آخر تحديث.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-06-01T10:00:00Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: deletedAt
+  entity: user
+  feature: audit
+  isValueObject: false
+  type: datetime
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 84
+    depth: 30
+    scope: [admin, doc]
+  icon: trash-2
+  localization:
+    name:
+      en: Deleted At
+      ar: تاريخ الحذف
+    description:
+      en: Date and time of soft deletion.
+      ar: تاريخ ووقت الحذف المنطقي.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "2026-12-31T23:59:59Z"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: deletedBy
+  entity: user
+  feature: audit
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 85
+    depth: 30
+    scope: [admin, doc]
+  icon: user-minus
+  localization:
+    name:
+      en: Deleted By
+      ar: حُذف بواسطة
+    description:
+      en: Identifier of the user who deleted this account.
+      ar: معرف المستخدم الذي قام بحذف هذا الحساب.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: 9999999999999999999
+    default: null
+    example: 3
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: user
+      attribute: id
+
+# =========================================================
+# Life Cycle
+# =========================================================
+
+- code: statusId
+  entity: user
+  feature: status
+  isValueObject: true
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 61
+    depth: 20
+    scope: [list, view, details, admin, doc]
+  icon: activity
+  localization:
+    name:
+      en: Status ID
+      ar: معرف الحالة
+    description:
+      en: Reference to the user status.
+      ar: مرجع إلى حالة المستخدم.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: 1
+    example: 1
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: status
+      attribute: id
+
+- code: state
+  entity: user
+  feature: status
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 62
+    depth: 10
+    scope: [list, view, details, admin, doc]
+  icon: toggle-left
+  localization:
+    name:
+      en: State
+      ar: الحالة
+    description:
+      en: Current lifecycle state of the user.
+      ar: الحالة الحالية لدورة حياة المستخدم.
+  length:
+    min: 2
+    max: 30
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: "active"
+    example: "active"
+    regExp: null
+    enum: [pending, active, inactive, suspended, locked, deleted]
+    lookup: null
+
+
+# =========================================================
+# Personal Info
+# =========================================================
+
+# ---------------------------------------------------------
+# Name 
+# --------------------------------------------------------- 
+
+- code: firstName
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 47
+    depth: 10
+    scope: [select, list, view, details, admin, doc]
+  icon: user
+  localization:
+    name:
+      en: First Name
+      ar: الاسم الأول
+    description:
+      en: First name of the user.
+      ar: الاسم الأول للمستخدم.
+  length:
+    min: 1
+    max: 100
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: John
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: lastName
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 48
+    depth: 10
+    scope: [select, list, view, details, admin, doc]
+  icon: user
+  localization:
+    name:
+      en: Last Name
+      ar: الاسم الأخير
+    description:
+      en: Last name of the user.
+      ar: الاسم الأخير للمستخدم.
+  length:
+    min: 1
+    max: 100
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: Doe
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: fullName
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 49
+    depth: 10
+    scope: [select, list, view, details, admin, doc]
+  icon: user
+  localization:
+    name:
+      en: Full Name
+      ar: الاسم الكامل
+    description:
+      en: Full display name of the user.
+      ar: الاسم الكامل المعروض للمستخدم.
+  length:
+    min: 1
+    max: 200
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "John Doe"
+    regExp: null
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Media 
+# ---------------------------------------------------------
+
+- code: mediaId
+  entity: user
+  feature: media
+  isValueObject: true
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 52
+    depth: 30
+    scope: [admin, doc]
+  icon: link
+  localization:
+    name:
+      en: Media ID
+      ar: معرف الوسائط
+    description:
+      en: Reference to the media value object.
+      ar: مرجع لكائن قيمة الوسائط.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: null
+    example: 701
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: media
+      attribute: id
+
+- code: avatarUrl
+  entity: user
+  feature: media
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 53
+    depth: 10
+    scope: [select, list, view, details, admin]
+  icon: image
+  localization:
+    name:
+      en: Avatar URL
+      ar: رابط الصورة الرمزية
+    description:
+      en: URL of the user's avatar image.
+      ar: رابط صورة المستخدم الرمزية.
+  length:
+    min: 5
+    max: 500
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "https://cdn.example.com/avatars/johndoe.jpg"
+    regExp: '^https?://.+'
+    enum: null
+    lookup: null
+
+- code: thumbnailUrl
+  entity: user
+  feature: media
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 54
+    depth: 20
+    scope: [select, list]
+  icon: image
+  localization:
+    name:
+      en: Thumbnail URL
+      ar: رابط الصورة المصغرة
+    description:
+      en: URL of the user's thumbnail image.
+      ar: رابط الصورة المصغرة للمستخدم.
+  length:
+    min: 5
+    max: 500
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "https://cdn.example.com/thumbs/johndoe.jpg"
+    regExp: '^https?://.+'
+    enum: null
+    lookup: null
+
+- code: fullImageUrl
+  entity: user
+  feature: media
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 55
+    depth: 20
+    scope: [view, details]
+  icon: image
+  localization:
+    name:
+      en: Full Image URL
+      ar: رابط الصورة الكاملة
+    description:
+      en: URL of the full-size profile image.
+      ar: رابط صورة الملف الشخصي بالحجم الكامل.
+  length:
+    min: 5
+    max: 500
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "https://cdn.example.com/full/johndoe.jpg"
+    regExp: '^https?://.+'
+    enum: null
+    lookup: null
+
+- code: coverImageUrl
+  entity: user
+  feature: media
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 56
+    depth: 20
+    scope: [view, details]
+  icon: image
+  localization:
+    name:
+      en: Cover Image URL
+      ar: رابط صورة الغلاف
+    description:
+      en: URL of the user's cover/banner image.
+      ar: رابط صورة الغلاف أو البانر للمستخدم.
+  length:
+    min: 5
+    max: 500
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "https://cdn.example.com/covers/johndoe.jpg"
+    regExp: '^https?://.+'
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Office details 
+# ---------------------------------------------------------
+
+- code: jobTitle
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 50
+    depth: 20
+    scope: [view, details, admin]
+  icon: briefcase
+  localization:
+    name:
+      en: Job Title
+      ar: المسمى الوظيفي
+    description:
+      en: Professional job title of the user.
+      ar: المسمى الوظيفي المهني للمستخدم.
+  length:
+    min: 1
+    max: 150
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "Software Engineer"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: description
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: text
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 51
+    depth: 20
+    scope: [view, details, admin, doc]
+  icon: file-text
+  localization:
+    name:
+      en: Description
+      ar: الوصف
+    description:
+      en: Short bio or description of the user.
+      ar: نبذة مختصرة أو وصف للمستخدم.
+  length:
+    min: 0
+    max: 2000
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "Experienced developer specializing in backend systems."
+    regExp: null
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Personal Details 
+# ---------------------------------------------------------
+- code: gender
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 50
+    depth: 20
+    scope: [view, details, admin, doc]
+  icon: user
+  localization:
+    name:
+      en: Gender    
+
+- code: dateOfBirth
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: date
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 51
+    depth: 20
+    scope: [view, details, admin, doc]
+  icon: calendar
+  localization:
+    name:
+      en: Date of Birth
+      ar: تاريخ الميلاد
+    description:
+      en: User's date of birth.
+      ar: تاريخ ميلاد المستخدم.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "1990-01-01"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: age
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 52
+    depth: 20
+    scope: [view, details, admin, doc]
+  icon: calendar
+  localization:
+    name:
+      en: Age
+      ar: العمر
+    description:
+      en: User's age calculated from date of birth.
+      ar: عمر المستخدم المحسوب من تاريخ الميلاد.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: 36
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup: null
+
+- code: nationality
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 53
+    depth: 20
+    scope: [view, details, admin, doc]
+  icon: flag
+  localization:
+    name:
+      en: Nationality
+      ar: الجنسية
+    description:
+      en: User's nationality.
+      ar: جنسية المستخدم.
+  length:
+    min: 2      
+
+- code: maritalStatus
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 53
+    depth: 20
+    scope: [view, details, admin, doc]
+  icon: user-friends
+  localization:
+    name:
+      en: Marital Status
+      ar: الحالة الاجتماعية
+    description:
+      en: User's marital status.
+      ar: الحالة الاجتماعية للمستخدم.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "Married"
+    regExp: null
+    enum: [Single, Married, Divorced, Widowed]
+    lookup: null
+
+- code: spouseName
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 53
+    depth: 20
+    scope: [view, details, admin, doc]
+  icon: user-friends
+  localization:
+    name:
+      en: Spouse Name
+      ar: اسم الزوج/الزوجة
+    description:
+      en: Name of the user's spouse.
+      ar: اسم زوج أو زوجة المستخدم.
+  length:
+    min: null
+    max: 200
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "Jane Doe"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: numberOfChildren
+  entity: user
+  feature: profile
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 53
+    depth: 20
+    scope: [view, details, admin, doc]
+  icon: child
+  localization:
+    name:
+      en: Number of Children
+      ar: عدد الأطفال
+    description:
+      en: Number of children the user has.
+      ar: عدد الأطفال الذين لدى المستخدم.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: 2
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup: null
+
+# =========================================================
+# Contact Info
+# =========================================================
+
+# ---------------------------------------------------------
+# Multiple Email & phone 
+# ---------------------------------------------------------
+
+- code: contactId
+  entity: user
+  feature: contact
+  isValueObject: true
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 10
+    depth: 20
+    scope: [admin, doc]
+  icon: link
+  localization:
+    name:
+      en: Contact ID
+      ar: معرف جهة الاتصال
+    description:
+      en: Reference to the contact value object.
+      ar: مرجع لكائن قيمة جهة الاتصال.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: null
+    example: 501
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: contact
+      attribute: id
+
+- code: emailVerified
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 12
+    depth: 20
+    scope: [details, admin, doc]
+  icon: check-circle
+  localization:
+    name:
+      en: Email Verified
+      ar: تم التحقق من البريد
+    description:
+      en: Whether the primary email has been verified.
+      ar: ما إذا تم التحقق من البريد الإلكتروني الأساسي.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: true
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: secondaryEmail
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 13
+    depth: 20
+    scope: [details, admin, doc]
+  icon: mail
+  localization:
+    name:
+      en: Secondary Email
+      ar: البريد الإلكتروني الثانوي
+    description:
+      en: Secondary email address of the user.
+      ar: عنوان البريد الإلكتروني الثانوي للمستخدم.
+  length:
+    min: 5
+    max: 255
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: backup@example.com
+    regExp: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+    enum: null
+    lookup: null
+
+- code: secondaryEmailVerified
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 14
+    depth: 20
+    scope: [details, admin, doc]
+  icon: check-circle
+  localization:
+    name:
+      en: Secondary Email Verified
+      ar: تم التحقق من البريد الثانوي
+    description:
+      en: Whether the secondary email has been verified.
+      ar: ما إذا تم التحقق من البريد الإلكتروني الثانوي.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: false
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: isEmailPublic
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 15
+    depth: 30
+    scope: [details, admin, config]
+  icon: eye
+  localization:
+    name:
+      en: Is Email Public
+      ar: هل البريد عام
+    description:
+      en: Whether the email is publicly visible.
+      ar: ما إذا كان البريد الإلكتروني مرئيًا للعامة.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: false
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: phoneVerified
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 17
+    depth: 20
+    scope: [details, admin, doc]
+  icon: check-circle
+  localization:
+    name:
+      en: Phone Verified
+      ar: تم التحقق من الهاتف
+    description:
+      en: Whether the primary phone number has been verified.
+      ar: ما إذا تم التحقق من رقم الهاتف الأساسي.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: true
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: secondaryPhone
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 18
+    depth: 20
+    scope: [details, admin, doc]
+  icon: phone
+  localization:
+    name:
+      en: Secondary Phone
+      ar: رقم الهاتف الثانوي
+    description:
+      en: Secondary phone number of the user.
+      ar: رقم الهاتف الثانوي للمستخدم.
+  length:
+    min: 7
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "+966510000000"
+    regExp: '^\+?[0-9]{7,20}$'
+    enum: null
+    lookup: null
+
+- code: secondaryPhoneVerified
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 19
+    depth: 20
+    scope: [details, admin, doc]
+  icon: check-circle
+  localization:
+    name:
+      en: Secondary Phone Verified
+      ar: تم التحقق من الهاتف الثانوي
+    description:
+      en: Whether the secondary phone number has been verified.
+      ar: ما إذا تم التحقق من رقم الهاتف الثانوي.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: false
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: isPhonePublic
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 20
+    depth: 30
+    scope: [details, admin, config]
+  icon: eye
+  localization:
+    name:
+      en: Is Phone Public
+      ar: هل الهاتف عام
+    description:
+      en: Whether the phone number is publicly visible.
+      ar: ما إذا كان رقم الهاتف مرئيًا للعامة.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: false
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+# ---------------------------------------------------------
+# Social Media & Messaging
+# ---------------------------------------------------------
+
+- code: whatsapp
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 21
+    depth: 20
+    scope: [details, admin]
+  icon: message-circle
+  localization:
+    name:
+      en: WhatsApp
+      ar: واتساب
+    description:
+      en: WhatsApp number of the user.
+      ar: رقم واتساب المستخدم.
+  length:
+    min: 7
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "+966500000000"
+    regExp: '^\+?[0-9]{7,20}$'
+    enum: null
+    lookup: null
+
+- code: whatsappVerified
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 22
+    depth: 30
+    scope: [details, admin]
+  icon: check-circle
+  localization:
+    name:
+      en: WhatsApp Verified
+      ar: تم التحقق من واتساب
+    description:
+      en: Whether the WhatsApp number has been verified.
+      ar: ما إذا تم التحقق من رقم واتساب.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: false
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: telegram
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 23
+    depth: 20
+    scope: [details, admin]
+  icon: send
+  localization:
+    name:
+      en: Telegram
+      ar: تليجرام
+    description:
+      en: Telegram handle or number of the user.
+      ar: معرف أو رقم تليجرام المستخدم.
+  length:
+    min: 3
+    max: 50
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "@johndoe"
+    regExp: null
+    enum: null
+    lookup: null
+
+- code: telegramVerified
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: boolean
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 24
+    depth: 30
+    scope: [details, admin]
+  icon: check-circle
+  localization:
+    name:
+      en: Telegram Verified
+      ar: تم التحقق من تليجرام
+    description:
+      en: Whether the Telegram account has been verified.
+      ar: ما إذا تم التحقق من حساب تليجرام.
+  length:
+    min: null
+    max: null
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: false
+    example: false
+    regExp: null
+    enum: [true, false]
+    lookup: null
+
+- code: linkedIn
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 24
+    depth: 20
+    scope: [details, admin]
+  icon: linkedin
+  localization:
+    name:
+      en: LinkedIn
+      ar: لينكدإن
+    description:
+      en: LinkedIn profile URL of the user.
+      ar: رابط ملف لينكدإن للمستخدم.
+  length:
+    min: 5
+    max: 500
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "https://linkedin.com/in/johndoe"
+    regExp: '^https?://.+'
+    enum: null
+    lookup: null
+
+# ---------------------------------------------------------
+# Official Contacts
+# ---------------------------------------------------------
+
+- code: landline
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 25
+    depth: 20
+    scope: [details, admin]
+  icon: phone-call
+  localization:
+    name:
+      en: Landline
+      ar: هاتف أرضي
+    description:
+      en: Landline telephone number.
+      ar: رقم الهاتف الأرضي.
+  length:
+    min: 7
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "+96612345678"
+    regExp: '^\+?[0-9]{7,20}$'
+    enum: null
+    lookup: null
+
+- code: fax
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 26
+    depth: 30
+    scope: [details, admin]
+  icon: printer
+  localization:
+    name:
+      en: Fax
+      ar: فاكس
+    description:
+      en: Fax number.
+      ar: رقم الفاكس.
+  length:
+    min: 7
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "+96612345679"
+    regExp: '^\+?[0-9]{7,20}$'
+    enum: null
+    lookup: null
+
+- code: website
+  entity: user
+  feature: contact
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: true
+    order: 27
+    depth: 20
+    scope: [view, details, admin]
+  icon: globe
+  localization:
+    name:
+      en: Website
+      ar: الموقع الإلكتروني
+    description:
+      en: Personal or professional website URL.
+      ar: رابط الموقع الإلكتروني الشخصي أو المهني.
+  length:
+    min: 5
+    max: 500
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: null
+    example: "https://johndoe.com"
+    regExp: '^https?://.+'
+    enum: null
+    lookup: null
+
+# =========================================================
+# Settings & Preferences
+# =========================================================
+
+- code: settingsId
+  entity: user
+  feature: settings
+  isValueObject: true
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 57
+    depth: 30
+    scope: [admin, doc]
+  icon: link
+  localization:
+    name:
+      en: Settings ID
+      ar: معرف الإعدادات
+    description:
+      en: Reference to the settings value object.
+      ar: مرجع لكائن قيمة الإعدادات.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: null
+    example: 801
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: settings
+      attribute: id
+
+- code: preferredLanguage
+  entity: user
+  feature: settings
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 58
+    depth: 20
+    scope: [details, admin, config]
+  icon: globe
+  localization:
+    name:
+      en: Preferred Language
+      ar: اللغة المفضلة
+    description:
+      en: User's preferred interface language.
+      ar: اللغة المفضلة لواجهة المستخدم.
+  length:
+    min: 2
+    max: 10
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: "en"
+    example: "ar"
+    regExp: '^[a-z]{2}(-[A-Z]{2})?$'
+    enum: [en, ar, fr, es, de, zh, ja, ko]
+    lookup: null
+
+- code: preferredTheme
+  entity: user
+  feature: settings
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 59
+    depth: 20
+    scope: [details, admin, config]
+  icon: sun
+  localization:
+    name:
+      en: Preferred Theme
+      ar: المظهر المفضل
+    description:
+      en: User's preferred UI theme.
+      ar: مظهر واجهة المستخدم المفضل.
+  length:
+    min: 2
+    max: 20
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: "light"
+    example: "dark"
+    regExp: null
+    enum: [light, dark, system]
+    lookup: null
+
+- code: timezone
+  entity: user
+  feature: settings
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: false
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 60
+    depth: 20
+    scope: [details, admin, config]
+  icon: clock
+  localization:
+    name:
+      en: Timezone
+      ar: المنطقة الزمنية
+    description:
+      en: User's preferred timezone.
+      ar: المنطقة الزمنية المفضلة للمستخدم.
+  length:
+    min: 3
+    max: 50
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: null
+    max: null
+    default: "UTC"
+    example: "Asia/Riyadh"
+    regExp: null
+    enum: null
+    lookup: null
+
+
+# =========================================================
+# Clasisification & Multitenancy
+# =========================================================
+
+- code: categoryId
+  entity: user
+  feature: classification
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 63
+    depth: 20
+    scope: [list, details, admin, doc]
+  icon: folder
+  localization:
+    name:
+      en: Category ID
+      ar: معرف الفئة
+    description:
+      en: Reference to the user category.
+      ar: مرجع إلى فئة المستخدم.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: null
+    example: 10
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: category
+      attribute: id
+
+- code: userType
+  entity: user
+  feature: classification
+  isValueObject: false
+  type: string
+  isIdentifier: false
+  isActive: true
+  isNullable: false
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 64
+    depth: 10
+    scope: [list, view, details, admin, doc]
+  icon: users
+  localization:
+    name:
+      en: User Type
+      ar: نوع المستخدم
+    description:
+      en: Type classification of the user.
+      ar: تصنيف نوع المستخدم.
+  length:
+    min: 2
+    max: 30
+  occurs:
+    required: true
+    min: 1
+    max: 1
+  value:
+    min: null
+    max: null
+    default: "standard"
+    example: "admin"
+    regExp: null
+    enum: [standard, admin, superadmin, service, api, guest]
+    lookup: null
+
+- code: tenantId
+  entity: user
+  feature: multitenancy
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: true
+  view:
+    isPublic: false
+    order: 65
+    depth: 20
+    scope: [admin, doc]
+  icon: building
+  localization:
+    name:
+      en: Tenant ID
+      ar: معرف المستأجر
+    description:
+      en: Identifier of the tenant this user belongs to.
+      ar: معرف المستأجر الذي ينتمي إليه المستخدم.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: null
+    example: 100
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: tenant
+      attribute: id
+
+- code: organizationId
+  entity: user
+  feature: multitenancy
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 66
+    depth: 20
+    scope: [list, details, admin, doc]
+  icon: building
+  localization:
+    name:
+      en: Organization ID
+      ar: معرف المنظمة
+    description:
+      en: Identifier of the organization this user belongs to.
+      ar: معرف المنظمة التي ينتمي إليها المستخدم.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: null
+    example: 200
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: organization
+      attribute: id
+
+- code: departmentId
+  entity: user
+  feature: multitenancy
+  isValueObject: false
+  type: number
+  isIdentifier: false
+  isActive: true
+  isNullable: true
+  isUnique: false
+  isIndexed: true
+  isPartisioned: false
+  view:
+    isPublic: false
+    order: 67
+    depth: 20
+    scope: [list, details, admin, doc]
+  icon: git-branch
+  localization:
+    name:
+      en: Department ID
+      ar: معرف القسم
+    description:
+      en: Identifier of the department this user belongs to.
+      ar: معرف القسم الذي ينتمي إليه المستخدم.
+  length:
+    min: null
+    max: 19
+  occurs:
+    required: false
+    min: 0
+    max: 1
+  value:
+    min: 1
+    max: 9999999999999999999
+    default: null
+    example: 50
+    regExp: '^[0-9]+$'
+    enum: null
+    lookup:
+      entity: department
+      attribute: id

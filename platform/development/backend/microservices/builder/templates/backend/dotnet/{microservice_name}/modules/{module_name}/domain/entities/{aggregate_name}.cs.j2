@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Generic;
+using Foundation.Domain.Base;                      
+using {{ service_name }}.{{ module_name | pascal_case }}.Domain.ValueObjects;
+using {{ service_name }}.{{ module_name | pascal_case }}.Domain.Events;
+
+namespace {{ service_name }}.{{ module_name | pascal_case }}.Domain.Entities
+{
+    /// <summary>
+    /// {{ aggregate.localization.get_label('en') }}
+    /// </summary>
+    public class {{ aggregate.code | pascal_case }} : AggregateBase  
+    {
+        // Properties
+        {% for attribute in aggregate.attributes if not attribute.is_primary_key %}
+        public {{ attribute.type | map_dotnet_type }} {{ attribute.code | pascal_case }} { get; private set; }
+        {% endfor %}
+
+        private {{ aggregate.code | pascal_case }}()
+        {
+        }
+
+        public static {{ aggregate.code | pascal_case }} Create(
+            {%- for attr in aggregate.attributes if attr.is_required and not attr.is_primary_key -%}
+            {{ attr.type | map_dotnet_type }} {{ attr.code | camel_case }}{{ "," if not loop.last }}
+            {%- endfor -%}
+        )
+        {
+            var {{ aggregate.code | camel_case }} = new {{ aggregate.code | pascal_case }}
+            {
+                {% for attr in aggregate.attributes if attr.is_required and not attr.is_primary_key %}
+                {{ attr.code | pascal_case }} = {{ attr.code | camel_case }},
+                {% endfor %}
+            };
+
+            {{ aggregate.code | camel_case }}.AddDomainEvent(
+                new {{ aggregate.code | pascal_case }}CreatedEvent({{ aggregate.code | camel_case }}.Id)
+            );
+
+            return {{ aggregate.code | camel_case }};
+        }
+    }
+}

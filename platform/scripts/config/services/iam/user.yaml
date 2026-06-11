@@ -1,0 +1,425 @@
+name: user
+domain: iam
+module: identity
+version: 1.10.0
+
+isAggregateRoot: true
+isAuditable: true
+isSoftDelete: true
+isMultiTenant: true
+
+localization:
+  name:
+    en: User
+    ar: مستخدم
+  pluralName:
+    en: Users
+    ar: مستخدمين
+  description:
+    en: Represents a user in the system.
+    ar: يمثل مستخدم في النظام.
+
+# =========================================================
+# ATTRIBUTES
+# =========================================================
+
+attributes:
+
+  - name: id
+    type: number
+    primaryKey: true
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    localization:
+      name:
+        en: Id
+        ar: معرف
+      description:
+        en: Unique identifier for the user.
+        ar: معرف فريد للمستخدم.
+    value:
+      default: auto-generated
+      regExp: '^[0-9]+$'
+
+  - name: username
+    type: string
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    length:
+      min: 3
+      max: 50
+    value:
+      example: johndoe
+      regExp: '^[a-zA-Z0-9_]+$'
+
+  - name: email
+    type: string
+    isValueObject: true
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    length:
+      min: 5
+      max: 100
+    value:
+      example: john.doe@example.com
+      regExp: '^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$'
+  - name: emailVerified
+    type: boolean
+    isNullable: false
+    default: false
+    isPublic: true
+
+  - name: passwordHash
+    type: string
+    isValueObject: true
+    isNullable: true
+    isPublic: false
+    length:
+      min: 60
+      max: 255
+    description: Stored hashed password only (never plaintext)
+
+  - name: phoneNumber
+    type: string
+    isValueObject: true
+    isNullable: true
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    value:
+      regExp: '^\\+?[1-9]\\d{1,14}$'
+  - name: phoneNumberVerified
+    type: boolean
+    isNullable: false
+    default: false
+    isPublic: true
+  - name: state
+    type: string
+    isNullable: false
+    isIndexed: true
+    default: created
+    enum:
+      - created
+      - pending-verification
+      - pending-approval
+      - active
+      - suspended
+      - locked
+      - inactive
+      - deleted
+
+  - name: firstName
+    type: string
+    isNullable: true
+    length:
+      min: 1
+      max: 50
+
+  - name: lastName
+    type: string
+    isNullable: true
+    length:
+      min: 1
+      max: 50
+
+  - name: tenantId
+    type: number
+    isNullable: true
+    isIndexed: true
+    foreignKey:
+      entity: tenant
+      attribute: id
+  - name: lastLoginAt
+    type: datetime
+    isNullable: true
+  - name: lastLoginIp
+    type: string
+    isNullable: true
+    value:
+      regExp: '^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.(?!$)|$){4}$' # IPv4 regex
+  - name: lockedUntil
+    type: datetime
+    isNullable: true
+  - name: createdBy
+    type: number
+    isNullable: true
+    foreignKey:
+      entity: user
+      attribute: id
+
+  - name: createdAt
+    type: datetime
+    isNullable: false
+    default: now
+
+  - name: updatedBy
+    type: number
+    isNullable: true
+    foreignKey:
+      entity: user
+      attribute: id
+
+  - name: updatedAt
+    type: datetime
+    isNullable: true
+
+  - name: deletedAt
+    type: datetime
+    isNullable: true
+
+
+# =========================================================
+# EVENTS
+# =========================================================
+
+actions:
+
+  - name: create
+    enabled: true
+  
+  - name: add
+    enabled: false
+
+  - name: register
+    enabled: true
+
+  - name: edit
+    enabled: true
+
+  - name: update
+    enabled: true
+
+  - name: soft-delete
+    enabled: true
+
+  - name: restore
+    enabled: true
+  
+  - name: dispose
+    enabled: true
+
+  - name: lock
+    enabled: true
+
+  - name: unlock
+    enabled: true
+
+  - name: suspend
+    enabled: true
+  
+  - name: ban
+    enabled: true
+
+  - name: activate
+    enabled: true
+
+  - name: deactivate
+    enabled: true
+
+  - name: verify
+    enabled: true
+
+  - name: verify-email
+    enabled: true
+
+  - name: verify-phone
+    enabled: true
+
+  - name: login
+    enabled: true
+
+  - name: logout
+    enabled: true
+
+  - name: change-password
+    enabled: true
+
+  - name: request-password-reset
+    enabled: true
+
+  - name: reset-password
+    enabled: true
+
+  - name: revoke-session
+    enabled: true
+
+  - name: approve
+    enabled: true
+
+  - name: reject
+    enabled: true
+
+
+events:
+
+  - name: user-created
+    enabled: true
+
+  - name: user-registered
+    enabled: true
+
+  - name: user-updated
+    enabled: true
+
+  - name: user-deleted
+    enabled: true
+
+  - name: user-restored
+    enabled: true
+
+  - name: user-locked
+    enabled: true
+
+  - name: user-unlocked
+    enabled: true
+
+  - name: user-suspended
+    enabled: true
+
+  - name: user-activated
+    enabled: true
+
+  - name: user-deactivated
+    enabled: true
+
+  - name: user-verified
+    enabled: true
+
+  - name: user-email-verified
+    enabled: true
+
+  - name: user-phone-verified
+    enabled: true
+
+  - name: user-logged-in
+    enabled: true
+
+  - name: user-logged-out
+    enabled: true
+
+  - name: user-password-changed
+    enabled: true
+
+  - name: user-password-reset-requested
+    enabled: true
+
+  - name: user-password-reset
+    enabled: true
+
+  - name: user-profile-updated
+    enabled: true
+
+  - name: user-session-revoked
+    enabled: true
+
+  - name: user-approved
+    enabled: true
+
+  - name: user-rejected
+    enabled: true
+
+
+
+states:
+
+  - name: created
+    initial: true
+    terminal: false
+
+  - name: pending-verification
+    initial: false
+    terminal: false
+
+  - name: pending-approval
+    initial: false
+    terminal: false
+
+  - name: active
+    initial: false
+    terminal: false
+
+  - name: suspended
+    initial: false
+    terminal: false
+
+  - name: locked
+    initial: false
+    terminal: false
+
+  - name: inactive
+    initial: false
+    terminal: false
+
+  - name: deleted
+    initial: false
+    terminal: true
+
+
+transitions:
+
+  - name: register
+    from: created
+    to: pending-verification
+    action: register
+    emits:
+      - user-registered
+
+  - name: verify
+    from: pending-verification
+    to: active
+    action: verify
+    emits:
+      - user-verified
+
+  - name: approve
+    from: pending-approval
+    to: active
+    action: approve
+    emits:
+      - user-approved
+
+  - name: suspend
+    from: active
+    to: suspended
+    action: suspend
+    emits:
+      - user-suspended
+
+  - name: lock
+    from: active
+    to: locked
+    action: lock
+    emits:
+      - user-locked
+
+  - name: deactivate
+    from: active
+    to: inactive
+    action: deactivate
+    emits:
+      - user-deactivated
+
+  - name: delete
+    from:
+      - active
+      - inactive
+      - suspended
+      - locked
+    to: deleted
+    action: delete
+    emits:
+      - user-deleted
+
+  - name: restore
+    from: deleted
+    to: inactive
+    action: restore
+    emits:
+      - user-restored
+

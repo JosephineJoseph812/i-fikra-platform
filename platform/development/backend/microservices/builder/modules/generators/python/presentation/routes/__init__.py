@@ -1,0 +1,1 @@
+from .generation_routes import router

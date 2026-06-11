@@ -1,0 +1,1048 @@
+
+
+name: user
+domain: iam
+module: identity
+isAggregateRoot: true
+isAuditable: true
+isSoftDelete: true
+isMultiTenant: true
+
+localization:
+  name:
+    en: User
+    ar: مستخدم
+  pluralName: 
+    en: Users
+    ar: مستخدمين
+  description:
+    en: Represents a user in the system.
+    ar: يمثل مستخدم في النظام.  
+
+attributes:
+  - name: id
+    isValueObject: false
+    type: number
+    primaryKey: true
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    icon: user
+    localization:
+      name: 
+          en: Id
+          ar: معرف
+      description:
+          en: Unique identifier for the user.
+          ar: معرف فريد للمستخدم.
+    length:
+      min: 1
+      max: 19
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: 1
+      max: 9999999999999999999
+      default: auto-generated
+      example: 12345
+      regExp: '^[0-9]+$'
+      enum: null
+  - name: username
+    isValueObject: false
+    type: string
+    primaryKey: false
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    icon: user
+    localization:
+      name:
+          en: Username
+          ar: اسم المستخدم
+      description:
+          en: Unique username for the user.
+          ar: اسم مستخدم فريد للمستخدم.
+    length:
+      min: 3
+      max: 50
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: johndoe
+      regExp: '^[a-zA-Z0-9_]+$'
+      enum: null
+  - name: email 
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    icon: email
+    localization:
+      name:
+          en: Email
+          ar: البريد الإلكتروني
+      description:
+          en: Email address of the user.
+          ar: عنوان البريد الإلكتروني للمستخدم.
+    length:
+      min: 5
+      max: 100
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: john.doe@example.com 
+      regExp: '^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$'
+      enum: null
+  - name: password
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: false
+    icon: lock
+    localization:
+      name:
+          en: Password
+          ar: كلمة المرور
+      description:
+          en: Password for the user account.
+          ar: كلمة المرور لحساب المستخدم.
+    length:
+      min: 8
+      max: 100
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: P@ssw0rd!
+      regExp: '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$'
+      enum: null    
+  - name: phoneNumber
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: phone
+    localization:
+      name:
+          en: Phone Number
+          ar: رقم الهاتف
+      description:
+          en: Contact phone number of the user.
+          ar: رقم الهاتف للتواصل مع المستخدم.
+    length:
+      min: 7
+      max: 20
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: +1234567890 
+      regExp: '^\+?[1-9]\d{1,14}$'
+      enum: null
+  - name: statusCode
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: info
+    localization:
+      name:
+          en: Status Code
+          ar: كود الحالة
+      description:
+          en: Status code of the user account (e.g., active, inactive, suspended).
+          ar: كود حالة حساب المستخدم (مثل نشط، غير نشط، معلق).
+    length:
+      min: 1
+      max: 20
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: inactive
+      example: active 
+      regExp: '^(active|inactive|suspended)$'
+      enum:
+        - active
+        - inactive
+        - suspended 
+        - locked
+        - pending
+        - deleted
+        - verified
+        - unverified
+        - banned
+        - blocked
+    lookup:
+      entity: status
+      attribute: code   
+  - name: statusName
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    isCalculated: true
+    icon: info
+    localization:
+      name:
+          en: Status 
+          ar: الحالة
+      description:
+          en: Human-readable status name of the user account.
+          ar: اسم الحالة المقروء للبشر لحساب المستخدم.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: Inactive
+      example: Active 
+      regExp: null
+      enum: null
+    lookup:
+      entity: status
+      attribute: name
+      condition: code == statusCode
+  - name: firstName
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+          en: First Name
+          ar: الاسم الأول
+      description:
+          en: First name of the user.
+          ar: الاسم الأول للمستخدم.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: John 
+      regExp: '^[a-zA-Z]+$'
+      enum: null
+  - name: lastName
+    isValueObject: true
+    type: string
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: false
+    isPublic: true
+    icon: id-card
+    localization:
+      name:
+          en: Last Name
+          ar: الاسم الأخير
+      description:
+          en: Last name of the user.
+          ar: الاسم الأخير للمستخدم.
+    length:
+      min: 1
+      max: 50
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null   
+      max: null
+      default: null
+      example: Doe
+      regExp: '^[a-zA-Z]+$'
+      enum: null
+  - name: tenantId
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: false
+    icon: building
+    localization:
+      name:
+          en: Tenant Id
+          ar: معرف المستأجر
+      description:
+          en: Identifier for the tenant to which the user belongs (for multi-tenancy).
+          ar: معرف للمستأجر الذي ينتمي إليه المستخدم (للتعددية).
+    length:
+      min: 1
+      max: 19
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 67890 
+      regExp: '^[0-9]+$'
+      enum: null
+    foreignKey:
+      entity: tenant
+      attribute: id
+  - name: createdBy
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: false
+    icon: user-plus
+    localization:
+      name:
+          en: Created By
+          ar: تم الإنشاء بواسطة
+      description:
+          en: Identifier of the user who created this account.
+          ar: معرف المستخدم الذي أنشأ هذا الحساب.
+    length:
+      min: 1
+      max: 19
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 67890 
+      regExp: '^[0-9]+$'
+      enum: null
+    foreignKey:
+      entity: user
+      attribute: id
+  - name: createdAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: false
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: calendar
+    localization:
+      name:
+          en: Created At
+          ar: تم الإنشاء في
+      description:
+          en: Timestamp when the user account was created.
+          ar: الطابع الزمني عندما تم إنشاء حساب المستخدم.
+    occurs:
+      required: true
+      min: 1
+      max: 1
+    value:
+      min: null
+      max: null
+      default: current timestamp
+      example: 2024-01-01T12:00:00Z 
+      regExp: null
+      enum: null
+  - name: updatedBy
+    isValueObject: false
+    type: number
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: false
+    icon: user-edit
+    localization:
+      name:
+          en: Updated By
+          ar: تم التحديث بواسطة
+      description:
+          en: Identifier of the user who last updated this account.
+          ar: معرف المستخدم الذي قام بتحديث هذا الحساب آخر مرة.
+    length:
+      min: 1
+      max: 19
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 67890 
+      regExp: '^[0-9]+$'
+      enum: null
+    foreignKey:
+      entity: user
+      attribute: id
+  - name: updatedAt
+    isValueObject: true
+    type: datetime
+    primaryKey: false
+    isNullable: true
+    isUnique: false
+    isIndexed: true
+    isPublic: true
+    icon: calendar    
+    localization:
+      name:
+          en: Updated At
+          ar: تم التحديث في
+      description:
+          en: Timestamp when the user account was last updated.
+          ar: الطابع الزمني عندما تم تحديث حساب المستخدم آخر مرة.
+    occurs:
+      required: false
+      min: 0
+      max: 1
+    value:
+      min: null
+      max: null
+      default: null
+      example: 2024-01-15T15:30:00Z
+      regExp: null
+      enum: null
+
+processes:
+  - name: user-lifecycle
+    type: state-machine
+    isAggregateWorkflow: true
+
+    localization:
+      name:
+        en: User Lifecycle
+        ar: دورة حياة المستخدم
+      description:
+        en: Defines the lifecycle states and transitions of a user.
+        ar: يحدد حالات وانتقالات دورة حياة المستخدم.
+
+    # =========================================================
+    # STATES
+    # =========================================================
+    states:
+
+      - name: created
+        initial: true
+        terminal: false
+        localization:
+          name:
+            en: Created
+            ar: تم الإنشاء
+          description:
+            en: The user account has been created but not yet verified.
+            ar: تم إنشاء حساب المستخدم ولكن لم يتم التحقق منه بعد.
+
+      - name: pending-verification
+        initial: false
+        terminal: false
+        localization:
+          name:
+            en: Pending Verification
+            ar: في انتظار التحقق
+          description:
+            en: The user must verify email or phone before activation.
+            ar: يجب على المستخدم التحقق من البريد الإلكتروني أو الهاتف قبل التفعيل.
+
+      - name: pending-approval
+        initial: false
+        terminal: false
+        localization:
+          name:
+            en: Pending Approval
+            ar: في انتظار الموافقة
+          description:
+            en: The user account requires administrative approval before activation.
+            ar: يتطلب حساب المستخدم موافقة إدارية قبل التفعيل.
+
+      - name: active
+        initial: false
+        terminal: false
+        localization:
+          name:
+            en: Active
+            ar: نشط
+          description:
+            en: The user account is active and allowed to authenticate.
+            ar: حساب المستخدم نشط ومسموح له بالمصادقة.
+
+      - name: suspended
+        initial: false
+        terminal: false
+        localization:
+          name:
+            en: Suspended
+            ar: موقوف
+          description:
+            en: The user account is temporarily suspended by an administrator.
+            ar: تم إيقاف حساب المستخدم مؤقتًا من قبل المسؤول.
+
+      - name: locked
+        initial: false
+        terminal: false
+        localization:
+          name:
+            en: Locked
+            ar: مقفل
+          description:
+            en: The user account is locked due to security reasons (e.g., failed login attempts).
+            ar: تم قفل حساب المستخدم لأسباب أمنية مثل محاولات تسجيل الدخول الفاشلة.
+
+      - name: inactive
+        initial: false
+        terminal: false
+        localization:
+          name:
+            en: Inactive
+            ar: غير نشط
+          description:
+            en: The user account has been manually deactivated.
+            ar: تم إلغاء تنشيط حساب المستخدم يدويًا.
+
+      - name: deleted
+        initial: false
+        terminal: true
+        localization:
+          name:
+            en: Deleted
+            ar: محذوف
+          description:
+            en: The user account has been soft-deleted and cannot authenticate.
+            ar: تم حذف حساب المستخدم حذفًا منطقيًا ولا يمكنه المصادقة.
+
+
+    # =========================================================
+    # TRANSITIONS
+    # =========================================================
+
+    transitions:
+
+      # -----------------------------------------------------
+      # Registration Flow
+      # -----------------------------------------------------
+
+      - name: register
+        from: null
+        to: pending-verification
+        action: create
+        emits:
+          - user-created
+        guards:
+          - rule: user-must-have-unique-identifier
+        sideEffects:
+          - send-verification-email
+          - send-verification-sms
+
+      - name: verify-email
+        from: pending-verification
+        to: active
+        action: verify
+        condition: isEmailVerified == true
+        emits:
+          - user-email-verified
+
+      - name: verify-phone
+        from: pending-verification
+        to: active
+        action: verify
+        condition: isPhoneVerified == true
+        emits:
+          - user-phone-verified
+
+      # -----------------------------------------------------
+      # Authentication Lock Flow
+      # -----------------------------------------------------
+
+      - name: lock-user
+        from: active
+        to: locked
+        action: security-lock
+        condition: failedLoginAttempts > 5
+        emits:
+          - user-locked
+
+      - name: unlock-user
+        from: locked
+        to: active
+        action: admin-unlock
+        requiredRole: admin
+        emits:
+          - user-unlocked
+
+      # -----------------------------------------------------
+      # Suspension Flow
+      # -----------------------------------------------------
+
+      - name: suspend-user
+        from: active
+        to: suspended
+        action: suspend
+        requiredRole: admin
+        emits:
+          - user-suspended
+
+      - name: reactivate-user
+        from: suspended
+        to: active
+        action: reactivate
+        requiredRole: admin
+        emits:
+          - user-reactivated
+
+      # -----------------------------------------------------
+      # Manual Deactivation
+      # -----------------------------------------------------
+
+      - name: deactivate-user
+        from: active
+        to: inactive
+        action: deactivate
+        requiredRole: admin
+        emits:
+          - user-deactivated
+
+      - name: activate-user
+        from: inactive
+        to: active
+        action: activate
+        requiredRole: admin
+        emits:
+          - user-reactivated
+
+      # -----------------------------------------------------
+      # Soft Delete Flow
+      # -----------------------------------------------------
+
+      - name: delete-user
+        from:
+          - active
+          - inactive
+          - suspended
+          - locked
+        to: deleted
+        action: delete
+        requiredRole: admin
+        sideEffects:
+          - set-deletedAt
+          - revoke-sessions
+        emits:
+          - user-deleted
+
+      - name: restore-user
+        from: deleted
+        to: inactive
+        action: restore
+        requiredRole: admin
+        emits:
+          - user-restored
+
+    # =========================================================
+    # ACTION DEFINITIONS
+    # =========================================================
+
+    actions:
+
+      - name: send-verification-email
+        type: notification
+        channel: email
+
+      - name: send-verification-sms
+        type: notification
+        channel: sms
+
+      - name: revoke-sessions
+        type: system
+        target: session
+
+      - name: set-deletedAt
+        type: system
+        field: deletedAt
+        value: now()
+
+    # =========================================================
+    # SECURITY RULES
+    # =========================================================
+
+    security:
+
+      preventAuthenticationInStates:
+        - draft
+        - pending-verification
+        - suspended
+        - locked
+        - deleted
+
+      allowAuthenticationInStates:
+        - active
+
+    # =========================================================
+    # ACCESS CONTROL
+    # =========================================================
+
+    authorization:
+
+      transitionPermissions:
+
+        register:
+          roles: [admin, system, self]
+
+        suspend-user:
+          roles: [admin]
+
+        delete-user:
+          roles: [admin]
+
+        unlock-user:
+          roles: [admin]
+
+events:
+  - name: user-created
+    action: create
+    enabled: true
+    localization:
+      name:
+        en: User Created
+        ar: تم إنشاء المستخدم
+      description:
+        en: Event triggered when a new user is created by an administrator.
+        ar: حدث يتم تشغيله عند إنشاء مستخدم جديد.
+  - name: user-added
+    action: add
+    enabled: true
+    localization:
+      name:
+        en: User Added
+        ar: تم إضافة المستخدم
+      description:
+        en: Event triggered when a new user is added by an administrator using information from other systems.
+        ar: حدث يتم تشغيله عند إضافة مستخدم جديد.
+  - name: user-registered
+    action: register
+    enabled: true
+    localization:
+      name:
+        en: User Registered
+        ar: تم تسجيل المستخدم
+      description:
+        en: Event triggered when a new user is registered by himself.
+        ar: حدث يتم تشغيله عند تسجيل مستخدم جديد.
+
+
+  - name: user-editted
+    action: edit  
+    enabled: true
+    localization:
+      name:
+        en: User Editted
+        ar: تم تحديث المستخدم
+      description:
+        en: Event triggered when a user is edited by an administrator.
+        ar: حدث يتم تشغيله عند تحرير مستخدم.
+  - name: user-updated
+    action: update  
+    enabled: true
+    localization:
+      name:
+        en: User Updated
+        ar: تم تحديث المستخدم
+      description:
+        en: Event triggered when a user is updated by himself.
+        ar: حدث يتم تشغيله عند تحديث مستخدم.
+
+
+  - name: user-deleted
+    action: delete    
+    enabled: true
+    localization:
+      name:
+        en: User Deleted
+        ar: تم حذف المستخدم
+      description:
+        en: Event triggered when a user is soft deleted.
+        ar: حدث يتم تشغيله عند حذف مستخدم.
+  - name: user-restored
+    action: restore 
+    enabled: true
+    localization:
+      name:
+        en: User Restored
+        ar: تم استعادة المستخدم
+      description:
+        en: Event triggered when a user is restored.
+        ar: حدث يتم تشغيله عند استعادة المستخدم.
+  - name: user-disposed
+    action: dispose    
+    enabled: true
+    localization:
+      name:
+        en: User Disposed
+        ar: تم تخلص من المستخدم
+      description:
+        en: Event triggered when a user is disposed from the system.
+        ar: حدث يتم تشغيله عند تخلص من مستخدم.
+
+  - name: user-locked
+    action: lock    
+    enabled: true
+    localization:
+      name:
+        en: User Locked
+        ar: تم قفل المستخدم
+      description:
+        en: Event triggered when a user is locked due to security reasons.
+        ar: حدث يتم تشغيله عند قفل مستخدم لأسباب أمنية.
+  - name: user-unlocked
+    action: unlock    
+    enabled: true
+    localization:
+      name:
+        en: User Unlocked
+        ar: تم فتح المستخدم
+      description:
+        en: Event triggered when a user is unlocked by an administrator or system.
+        ar: حدث يتم تشغيله عند فتح مستخدم من قبل المسؤول.
+  - name: user-suspended
+    action: suspend    
+    enabled: true
+    localization:
+      name:
+        en: User Suspended
+        ar: تم تعليق المستخدم
+      description:
+        en: Event triggered when a user is suspended by an administrator.
+        ar: حدث يتم تشغيله عند تعليق مستخدم من قبل المسؤول.
+  
+  - name: user-activated
+    action: activate    
+    enabled: true
+    localization:
+      name:
+        en: User Activated
+        ar: تم تفعيل المستخدم
+      description:
+        en: Event triggered when a user is activated by an administrator or system.
+        ar: حدث يتم تشغيله عند تفعيل مستخدم من قبل المسؤول أو النظام.
+  - name: user-panned
+    action: panned    
+    enabled: true
+    localization:
+      name:
+        en: User Panned
+        ar: تم إيقاف المستخدم
+      description:
+        en: Event triggered when a user is panned by an administrator or system.
+        ar: حدث يتم تشغيله عند إيقاف مستخدم من قبل المسؤول أو النظام.
+  - name: user-reactivated
+    action: reactivate    
+    enabled: true
+    localization:
+      name:
+        en: User Reactivated
+        ar: تم إعادة تفعيل المستخدم
+      description:
+        en: Event triggered when a user is reactivated by an administrator or system.
+        ar: حدث يتم تشغيله عند إعادة تفعيل مستخدم من قبل المسؤول أو النظام.
+  - name: user-deactivated
+    action: deactivate    
+    enabled: true
+    localization:
+      name:
+        en: User Deactivated
+        ar: تم إلغاء تنشيط المستخدم
+      description:
+        en: Event triggered when a user is deactivated by an administrator.
+        ar: حدث يتم تشغيله عند إلغاء تنشيط مستخدم من قبل المسؤول.   
+  - name: user-restored
+    action: restore    
+    enabled: true
+    localization:
+      name:
+        en: User Restored
+        ar: تم استعادة المستخدم
+      description:
+        en: Event triggered when a user is restored by an administrator.
+        ar: حدث يتم تشغيله عند استعادة مستخدم من قبل المسؤول.
+  - name: user-verified
+    action: verify    
+    enabled: true
+    localization:
+      name:
+        en: User Verified
+        ar: تم التحقق من المستخدم
+      description:
+        en: Event triggered when a user is verified (email or phone).
+        ar: حدث يتم تشغيله عند التحقق من مستخدم (البريد الإلكتروني أو الهاتف).
+  - name: user-email-verified
+    action: verify-email    
+    enabled: true
+    localization:
+      name:
+        en: User Email Verified
+        ar: تم التحقق من بريد المستخدم
+      description:
+        en: Event triggered when a user's email is verified.
+        ar: حدث يتم تشغيله عند التحقق من بريد مستخدم.
+  - name: user-phone-verified
+    action: verify-phone    
+    enabled: true
+    localization:
+      name:
+        en: User Phone Verified
+        ar: تم التحقق من هاتف المستخدم
+      description:
+        en: Event triggered when a user's phone number is verified.   
+        ar: حدث يتم تشغيله عند التحقق من هاتف مستخدم. 
+  - name: user-logged-in
+    action: login    
+    enabled: true
+    localization:
+      name:
+        en: User Logged In
+        ar: تم تسجيل دخول المستخدم
+      description:
+        en: Event triggered when a user successfully logs in.
+        ar: حدث يتم تشغيله عند تسجيل دخول مستخدم بنجاح.
+  - name: user-logged-out
+    action: logout    
+    enabled: true
+    localization:
+      name:
+        en: User Logged Out
+        ar: تم تسجيل خروج المستخدم
+      description:
+        en: Event triggered when a user logs out.
+        ar: حدث يتم تشغيله عند تسجيل خروج مستخدم.
+  - name: user-password-changed
+    action: change-password    
+    enabled: true
+    localization:
+      name:
+        en: User Password Changed
+        ar: تم تغيير كلمة مرور المستخدم
+      description:
+        en: Event triggered when a user changes their password.
+        ar: حدث يتم تشغيله عند تغيير مستخدم لكلمة مروره.
+  - name: user-profile-updated
+    action: update-profile    
+    enabled: true
+    localization:
+      name:
+        en: User Profile Updated
+        ar: تم تحديث ملف المستخدم
+      description:
+        en: Event triggered when a user updates their profile information.
+        ar: حدث يتم تشغيله عند تحديث مستخدم لمعلومات ملفه الشخصي.
+  - name: user-session-revoked
+    action: revoke-session    
+    enabled: true
+    localization:
+      name:
+        en: User Session Revoked
+        ar: تم إلغاء جلسة المستخدم
+      description:
+        en: Event triggered when a user's session is revoked (e.g., after password change or account deletion).
+        ar: حدث يتم تشغيله عند إلغاء جلسة مستخدم (مثل بعد تغيير كلمة المرور أو حذف الحساب).
+  - name: user-password-reset-requested
+    action: request-password-reset    
+    enabled: true
+    localization:
+      name:
+        en: User Password Reset Requested
+        ar: تم طلب إعادة تعيين كلمة مرور المستخدم
+      description:
+        en: Event triggered when a user requests a password reset.
+        ar: حدث يتم تشغيله عند طلب مستخدم لإعادة تعيين كلمة المرور.
+  - name: user-password-reset
+    action: reset-password    
+    enabled: true
+    localization:
+      name:
+        en: User Password Reset
+        ar: تم إعادة تعيين كلمة مرور المستخدم
+      description:
+        en: Event triggered when a user's password is reset.
+        ar: حدث يتم تشغيله عند إعادة تعيين كلمة مرور مستخدم.
+  - name: user-approved
+    action: approve    
+    enabled: true
+    localization:
+      name:
+        en: User Approved
+        ar: تم الموافقة على المستخدم
+      description:
+        en: Event triggered when a user account is approved by an administrator.
+        ar: حدث يتم تشغيله عند الموافقة على حساب مستخدم من قبل المسؤول.
+  - name: user-rejected
+    action: reject    
+    enabled: true
+    localization:
+      name:
+        en: User Rejected
+        ar: تم رفض المستخدم
+      description:
+        en: Event triggered when a user account is rejected by an administrator.
+        ar: حدث يتم تشغيله عند رفض حساب مستخدم من قبل المسؤول.
+
+
+
+
+
+

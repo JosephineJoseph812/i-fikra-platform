@@ -1,0 +1,11 @@
+from abc import ABC, abstractmethod
+
+
+class Generator(ABC):
+
+    @abstractmethod
+    def generate(
+        self,
+        architecture
+    ) -> str:
+        pass

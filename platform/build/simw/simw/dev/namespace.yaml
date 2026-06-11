@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: simw-simw-dev
+  labels:
+    organization: simw
+    platform: simw
+    environment: dev
+    managed-by: platform-builder

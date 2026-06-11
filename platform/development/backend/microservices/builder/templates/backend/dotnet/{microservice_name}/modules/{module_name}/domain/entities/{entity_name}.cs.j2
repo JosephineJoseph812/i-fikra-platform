@@ -1,0 +1,113 @@
+using System;
+using System.Collections.Generic;
+using {{ service_name }}.Domain.Common.Base;
+using {{ service_name }}.Domain.{{ module | pascal_case }}.ValueObjects;
+using {{ service_name }}.Domain.{{ module | pascal_case }}.Events;
+{% if aggregate.has_enums %}
+using {{ service_name }}.Domain.{{ module | pascal_case }}.Enums;
+{% endif %}
+
+namespace {{ service_name }}.Domain.{{ module | pascal_case }}.Entities
+{
+    /// <summary>
+    /// {{ aggregate.localization.get_label('en') }}
+    /// {% if aggregate.localization.get_description('en') %}
+    /// {{ aggregate.localization.get_description('en') }}
+    /// {% endif %}
+    /// </summary>
+    public class {{ aggregate.code.value | pascal_case }} : AggregateRoot
+    {
+        // Properties
+        {% for attribute in aggregate.root_entity.attributes %}
+        {% if not attribute.constraints or not attribute.constraints.is_primary_key %}
+        /// <summary>
+        /// {{ attribute.localization.get_label('en') }}
+        /// </summary>
+        public {{ attribute.type | map_to_csharp_type(attribute) }} {{ attribute.code.value | pascal_case }} { get; private set; }
+        {% endif %}
+        {% endfor %}
+
+        {% if aggregate.entities | length > 0 %}
+        // Navigation Properties
+        {% for entity in aggregate.entities %}
+        private readonly List<{{ entity.code.value | pascal_case }}> _{{ entity.code.value | camel_case }}s = new();
+        public IReadOnlyCollection<{{ entity.code.value | pascal_case }}> {{ entity.code.value | pascal_case }}s => _{{ entity.code.value | camel_case }}s.AsReadOnly();
+        {% endfor %}
+        {% endif %}
+
+        // Private constructor for EF
+        private {{ aggregate.code.value | pascal_case }}()
+        {
+        }
+
+        // Factory method
+        public static {{ aggregate.code.value | pascal_case }} Create(
+            {%- for attribute in aggregate.root_entity.attributes -%}
+            {% if attribute.constraints and attribute.constraints.is_required and not attribute.constraints.is_primary_key %}
+            {{ attribute.type | map_to_csharp_type(attribute) }} {{ attribute.code.value | camel_case }}{{ "," if not loop.last }}
+            {% endif %}
+            {%- endfor -%}
+        )
+        {
+            var {{ aggregate.code.value | camel_case }} = new {{ aggregate.code.value | pascal_case }}
+            {
+                Id = Guid.NewGuid(),
+                {% for attribute in aggregate.root_entity.attributes %}
+                {% if attribute.constraints and attribute.constraints.is_required and not attribute.constraints.is_primary_key %}
+                {{ attribute.code.value | pascal_case }} = {{ attribute.code.value | camel_case }},
+                {% endif %}
+                {% endfor %}
+            };
+
+            {{ aggregate.code.value | camel_case }}.AddDomainEvent(new {{ aggregate.code.value | pascal_case }}CreatedEvent({{ aggregate.code.value | camel_case }}.Id));
+
+            return {{ aggregate.code.value | camel_case }};
+        }
+
+        // Business methods
+        {% for attribute in aggregate.root_entity.attributes %}
+        {% if not attribute.constraints or not attribute.constraints.is_required %}
+        public void Set{{ attribute.code.value | pascal_case }}({{ attribute.type | map_to_csharp_type(attribute) }} {{ attribute.code.value | camel_case }})
+        {
+            // Add business validation here
+            {{ attribute.code.value | pascal_case }} = {{ attribute.code.value | camel_case }};
+        }
+        {% endif %}
+        {% endfor %}
+
+        {% if aggregate.entities | length > 0 %}
+        {% for entity in aggregate.entities %}
+        public void Add{{ entity.code.value | pascal_case }}({{ entity.code.value | pascal_case }} {{ entity.code.value | camel_case }})
+        {
+            _{{ entity.code.value | camel_case }}s.Add({{ entity.code.value | camel_case }});
+        }
+
+        public void Remove{{ entity.code.value | pascal_case }}({{ entity.code.value | pascal_case }} {{ entity.code.value | camel_case }})
+        {
+            _{{ entity.code.value | camel_case }}s.Remove({{ entity.code.value | camel_case }});
+        }
+        {% endfor %}
+        {% endif %}
+
+        public void Update(
+            {%- for attribute in aggregate.root_entity.attributes -%}
+            {% if not attribute.constraints or not attribute.constraints.is_primary_key %}
+            {{ attribute.type | map_to_csharp_type(attribute) }} {{ attribute.code.value | camel_case }}{{ "," if not loop.last }}
+            {% endif %}
+            {%- endfor -%}
+        )
+        {
+            {% for attribute in aggregate.root_entity.attributes %}
+            {% if not attribute.constraints or not attribute.constraints.is_primary_key %}
+            {{ attribute.code.value | pascal_case }} = {{ attribute.code.value | camel_case }};
+            {% endif %}
+            {% endfor %}
+
+            AddDomainEvent(new {{ aggregate.code.value | pascal_case }}UpdatedEvent(Id));
+        }
+    }
+}
+
+
+
+

@@ -1,0 +1,15 @@
+using System;
+
+namespace Foundation.Domain.Interfaces
+{
+    /// <summary>
+    /// Marker interface for entities that support auditing
+    /// </summary>
+    public interface IAuditableEntity
+    {
+        DateTime CreatedAt { get; set; }
+        string CreatedBy { get; set; }
+        DateTime? ModifiedAt { get; set; }
+        string ModifiedBy { get; set; }
+    }
+}

@@ -1,0 +1,119 @@
+
+
+domains:
+  - name: builder
+    modules:
+      - name: configuration
+        runtime: dotnet
+        aggregates:
+          - name: system
+            entities:
+              - name: system-config
+              - name: system-status
+              - name: system-logs
+            events:
+              - name: system-updated
+              - name: system-maintenance
+              - name: system-error
+      - name: generator
+        runtime: python
+        aggregates:
+          - name: builder
+            entities:
+              - name: builder-config
+              - name: builder-status
+              - name: builder-logs
+            events:
+              - name: builder-updated
+              - name: builder-maintenance
+              - name: builder-error
+  - name: foundation
+    modules:
+      - name: core
+        runtime: .net
+        aggregates:
+          - name: system
+            entities:
+              - name: system-config
+              - name: system-status
+              - name: system-logs
+            events:
+              - name: system-updated
+              - name: system-maintenance
+              - name: system-error
+      - name: shared
+        runtime: dotnet
+        aggregates:
+          - name: shared
+            entities:
+              - name: shared-resources
+              - name: shared-config
+              - name: shared-status
+            events:
+              - name: shared-updated
+              - name: shared-maintenance
+              - name: shared-error
+      - name: builder
+        runtime: python
+        aggregates:
+          - name: builder
+            entities:
+              - name: builder-config
+              - name: builder-status
+              - name: builder-logs
+            events:
+              - name: builder-updated
+              - name: builder-maintenance
+              - name: builder-error
+
+  - name: auth
+    modules:
+      - name: authentication
+        runtime: dotnet
+        aggregates:
+          - name: user
+            entities:
+              - name: user-profile
+              - name: user-settings
+              - name: user-credintials
+            events:
+              - name: user-created
+              - name: user-updated
+              - name: user-deleted
+      - name: authorization
+        runtime: dotnet
+        aggregates:
+          - name: role
+            entities:
+              - name: role-assignment
+              - name: role-permissions
+            events:
+              - name: role-created
+              - name: role-updated
+              - name: role-deleted
+  - name: organizations
+    modules:
+      - name: companies
+        runtime: dotnet
+        aggregates:
+          - name: company
+            entities:
+              - name: company-profile
+              - name: company-settings
+              - name: company-status
+            events:
+              - name: company-created
+              - name: company-updated
+              - name: company-deleted
+      - name: communities
+        runtime: dotnet
+        aggregates:
+          - name: community
+            entities:
+              - name: community-profile
+              - name: community-settings
+              - name: community-status
+            events:
+              - name: community-created
+              - name: community-updated
+              - name: community-deleted

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-config
+  namespace: simw-simw-dev
+data:
+  ORGANIZATION_CODE: "simw"
+  PLATFORM_CODE: "simw"
+  ENVIRONMENT: "dev"
+  DOMAIN: ""
+  LOG_LEVEL: "INFO"

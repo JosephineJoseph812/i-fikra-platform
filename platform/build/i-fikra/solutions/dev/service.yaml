@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: builder-service
+  namespace: i-fikra-solutions-dev
+  labels:
+    app: builder
+spec:
+  type: ClusterIP
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8000
+    protocol: TCP
+  selector:
+    app: builder

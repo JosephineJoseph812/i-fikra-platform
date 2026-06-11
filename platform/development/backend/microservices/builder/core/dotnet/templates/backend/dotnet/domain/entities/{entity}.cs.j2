@@ -1,0 +1,37 @@
+using Platform.Foundation.Domain.Base;
+
+namespace {{ service_name }}.Modules.{{ module_name }}.Domain.Entities;
+
+public class {{ entity_name }} : BaseEntity
+{
+{%- for attr in attributes %}
+    public {{ attr.type }}{{ "?" if attr.nullable else "" }} {{ attr.name }} { get; private set; }
+{%- endfor %}
+
+    private {{ entity_name }}() { }
+
+    public {{ entity_name }}(
+        {%- for attr in attributes %}
+        {{ attr.type }}{{ "?" if attr.nullable else "" }} {{ attr.name | lower }}
+        {%- if not loop.last %}, {% endif %}
+        {%- endfor %}
+    )
+    {
+{%- for attr in attributes %}
+        {{ attr.name }} = {{ attr.name | lower }};
+{%- endfor %}
+    }
+
+    public void Update(
+        {%- for attr in attributes %}
+        {{ attr.type }}{{ "?" if attr.nullable else "" }} {{ attr.name | lower }}
+        {%- if not loop.last %}, {% endif %}
+        {%- endfor %}
+    )
+    {
+{%- for attr in attributes %}
+        {{ attr.name }} = {{ attr.name | lower }};
+{%- endfor %}
+        MarkUpdated();
+    }
+}

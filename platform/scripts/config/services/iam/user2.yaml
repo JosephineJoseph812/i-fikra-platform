@@ -1,0 +1,1293 @@
+name: user
+domain: iam
+module: identity
+version: 1.9.0
+
+isAggregateRoot: true
+isAuditable: true
+isSoftDelete: true
+isMultiTenant: true
+
+localization:
+  name:
+    en: User
+    ar: مستخدم
+  pluralName:
+    en: Users
+    ar: مستخدمين
+  description:
+    en: Represents a user in the system.
+    ar: يمثل مستخدم في النظام.
+
+# =========================================================
+# ATTRIBUTES
+# =========================================================
+attributes:
+
+  # ---------------------------------------------------------
+  # Identity & Primary Key
+  # ---------------------------------------------------------
+
+  - name: id
+    type: number
+    primaryKey: true
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    localization:
+      name:
+        en: Id
+        ar: معرف
+      description:
+        en: Unique identifier for the user.
+        ar: معرف فريد للمستخدم.
+    value:
+      default: auto-generated
+      regExp: '^[0-9]+$'
+
+  - name: username
+    type: string
+    isNullable: false
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    localization:
+      name:
+        en: Username
+        ar: اسم المستخدم
+      description:
+        en: Unique username for the user.
+        ar: اسم مستخدم فريد للمستخدم.
+    length:
+      min: 3
+      max: 50
+    value:
+      example: johndoe
+      regExp: '^[a-zA-Z0-9_]+$'
+
+  # ---------------------------------------------------------
+  # Contact Information
+  # ---------------------------------------------------------
+
+  - name: email
+    type: string
+    isValueObject: true
+    isNullable: true                  # nullable to support phone-only / social-only signup
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    localization:
+      name:
+        en: Email
+        ar: البريد الإلكتروني
+      description:
+        en: Primary email address of the user.
+        ar: عنوان البريد الإلكتروني الأساسي للمستخدم.
+    length:
+      min: 5
+      max: 100
+    value:
+      example: john.doe@example.com
+      regExp: '^[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}$'
+
+  - name: emailVerified
+    type: boolean
+    isNullable: false
+    default: false
+    isPublic: true
+    localization:
+      name:
+        en: Email Verified
+        ar: البريد الإلكتروني موثق
+      description:
+        en: Indicates whether the user's email has been verified.
+        ar: يشير إلى ما إذا كان البريد الإلكتروني للمستخدم قد تم التحقق منه.
+
+  - name: phoneNumber
+    type: string
+    isValueObject: true
+    isNullable: true
+    isUnique: true
+    isIndexed: true
+    isPublic: true
+    localization:
+      name:
+        en: Phone Number
+        ar: رقم الهاتف
+      description:
+        en: Primary phone number of the user in E.164 format.
+        ar: رقم الهاتف الأساسي للمستخدم بتنسيق E.164.
+    value:
+      example: '+966501234567'
+      regExp: '^\+[1-9]\d{1,14}$'     # strict E.164
+
+  - name: phoneNumberVerified
+    type: boolean
+    isNullable: false
+    default: false
+    isPublic: true
+    localization:
+      name:
+        en: Phone Number Verified
+        ar: رقم الهاتف موثق
+      description:
+        en: Indicates whether the user's phone number has been verified.
+        ar: يشير إلى ما إذا كان رقم هاتف المستخدم قد تم التحقق منه.
+
+  # ---------------------------------------------------------
+  # Authentication - Password
+  # ---------------------------------------------------------
+
+  - name: passwordHash
+    type: string
+    isValueObject: true
+    isNullable: true                  # nullable when user authenticates via social/biometric only
+    isPublic: false
+    localization:
+      name:
+        en: Password Hash
+        ar: كلمة المرور المشفرة
+      description:
+        en: Bcrypt/Argon2 hashed password. Plaintext is never stored.
+        ar: كلمة المرور المشفرة. لا يتم تخزين النص الصريح أبدًا.
+    length:
+      min: 60
+      max: 255
+
+  - name: passwordChangedAt
+    type: datetime
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Password Changed At
+        ar: تاريخ تغيير كلمة المرور
+      description:
+        en: Timestamp of the last password change. Used to invalidate old sessions.
+        ar: توقيت آخر تغيير لكلمة المرور. يُستخدم لإبطال الجلسات القديمة.
+
+  - name: passwordResetToken
+    type: string
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Password Reset Token
+        ar: رمز إعادة تعيين كلمة المرور
+      description:
+        en: Hashed one-time token for password reset flow.
+        ar: رمز مؤقت مشفر لإعادة تعيين كلمة المرور.
+    length:
+      max: 255
+
+  - name: passwordResetTokenExpiresAt
+    type: datetime
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Password Reset Token Expires At
+        ar: تاريخ انتهاء رمز إعادة التعيين
+      description:
+        en: Expiry timestamp for the password reset token.
+        ar: توقيت انتهاء صلاحية رمز إعادة تعيين كلمة المرور.
+
+  # ---------------------------------------------------------
+  # Authentication - Multi-Factor Authentication (MFA)
+  # ---------------------------------------------------------
+
+  - name: mfaEnabled
+    type: boolean
+    isNullable: false
+    default: false
+    isPublic: true
+    localization:
+      name:
+        en: MFA Enabled
+        ar: المصادقة متعددة العوامل مفعلة
+      description:
+        en: Indicates whether multi-factor authentication is enabled for the user.
+        ar: يشير إلى ما إذا كانت المصادقة متعددة العوامل مفعلة للمستخدم.
+
+  - name: mfaMethod
+    type: string
+    isNullable: true
+    isPublic: true
+    localization:
+      name:
+        en: MFA Method
+        ar: طريقة المصادقة متعددة العوامل
+      description:
+        en: The preferred MFA method configured by the user.
+        ar: طريقة المصادقة متعددة العوامل المفضلة التي يحددها المستخدم.
+    enum:
+      - totp          # Time-based One-Time Password (Google Authenticator, Authy)
+      - sms           # OTP sent via SMS
+      - email         # OTP sent via email
+      - backup-codes  # Static backup codes
+      - push          # Push notification (e.g. Duo, Auth0 Guardian)
+
+  - name: mfaSecret
+    type: string
+    isNullable: true
+    isPublic: false
+    isEncrypted: true                 # must be encrypted at rest (AES-256 or equivalent)
+    localization:
+      name:
+        en: MFA Secret
+        ar: مفتاح المصادقة متعددة العوامل
+      description:
+        en: Encrypted TOTP shared secret (Base32). Never exposed via API.
+        ar: المفتاح المشترك المشفر لـ TOTP. لا يُكشف عبر الواجهة البرمجية أبدًا.
+    length:
+      max: 255
+
+  - name: mfaSecretVerified
+    type: boolean
+    isNullable: false
+    default: false
+    isPublic: false
+    localization:
+      name:
+        en: MFA Secret Verified
+        ar: تم التحقق من مفتاح MFA
+      description:
+        en: Indicates the TOTP secret has been confirmed by the user at least once.
+        ar: يشير إلى أن المفتاح المشترك لـ TOTP قد تم تأكيده من قبل المستخدم مرة واحدة على الأقل.
+
+  - name: mfaBackupCodes
+    type: json
+    isNullable: true
+    isPublic: false
+    isEncrypted: true
+    localization:
+      name:
+        en: MFA Backup Codes
+        ar: رموز النسخ الاحتياطي لـ MFA
+      description:
+        en: >
+          Array of hashed single-use backup codes for account recovery
+          when the primary MFA device is unavailable.
+        ar: مصفوفة من رموز النسخ الاحتياطي المشفرة أحادية الاستخدام لاسترداد الحساب.
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          codeHash:
+            type: string
+            description: Bcrypt hash of the backup code
+          usedAt:
+            type: datetime
+            nullable: true
+            description: Timestamp when the code was consumed
+
+  - name: mfaRecoveryEmail
+    type: string
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: MFA Recovery Email
+        ar: بريد الاسترداد لـ MFA
+      description:
+        en: Secondary email address used solely for MFA recovery.
+        ar: عنوان بريد إلكتروني ثانوي يُستخدم فقط لاسترداد MFA.
+    length:
+      max: 100
+    value:
+      regExp: '^[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}$'
+
+  - name: mfaEnrolledAt
+    type: datetime
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: MFA Enrolled At
+        ar: تاريخ تفعيل MFA
+      description:
+        en: Timestamp when MFA was successfully enrolled.
+        ar: توقيت نجاح تسجيل المصادقة متعددة العوامل.
+
+  - name: mfaLastUsedAt
+    type: datetime
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: MFA Last Used At
+        ar: آخر استخدام لـ MFA
+      description:
+        en: Timestamp of the most recent successful MFA challenge.
+        ar: توقيت آخر تحدي MFA ناجح.
+
+  # ---------------------------------------------------------
+  # Authentication - Social / OAuth Identity Providers
+  # ---------------------------------------------------------
+
+  - name: socialProviders
+    type: json
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Social Providers
+        ar: مزودو الهوية الاجتماعية
+      description:
+        en: >
+          List of linked OAuth/OIDC social identity providers.
+          Each entry holds the provider name, external subject ID,
+          display name, avatar URL, and link timestamps.
+        ar: قائمة بمزودي الهوية الاجتماعية المرتبطين عبر OAuth/OIDC.
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          provider:
+            type: string
+            description: Provider identifier
+            enum:
+              - google
+              - facebook
+              - twitter-x
+              - github
+              - linkedin
+              - apple
+              - microsoft
+              - slack
+              - discord
+          providerUserId:
+            type: string
+            description: The external subject (sub) claim from the provider
+          displayName:
+            type: string
+            nullable: true
+            description: Display name returned by the provider
+          avatarUrl:
+            type: string
+            nullable: true
+            description: Profile picture URL returned by the provider
+          email:
+            type: string
+            nullable: true
+            description: Email returned by the provider (may differ from primary email)
+          accessToken:
+            type: string
+            nullable: true
+            isEncrypted: true
+            description: Encrypted OAuth access token (stored only if offline access is needed)
+          refreshToken:
+            type: string
+            nullable: true
+            isEncrypted: true
+            description: Encrypted OAuth refresh token
+          tokenExpiresAt:
+            type: datetime
+            nullable: true
+            description: Expiry of the stored access token
+          linkedAt:
+            type: datetime
+            description: Timestamp when this provider was linked to the account
+          unlinkedAt:
+            type: datetime
+            nullable: true
+            description: Timestamp when this provider was unlinked
+
+  # ---------------------------------------------------------
+  # Authentication - Biometric
+  # ---------------------------------------------------------
+
+  - name: biometricEnabled
+    type: boolean
+    isNullable: false
+    default: false
+    isPublic: true
+    localization:
+      name:
+        en: Biometric Login Enabled
+        ar: تسجيل الدخول البيومتري مفعل
+      description:
+        en: Indicates whether the user has enrolled at least one biometric credential.
+        ar: يشير إلى ما إذا كان المستخدم قد سجّل بيانات اعتماد بيومترية واحدة على الأقل.
+
+  - name: biometricCredentials
+    type: json
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Biometric Credentials
+        ar: بيانات الاعتماد البيومترية
+      description:
+        en: >
+          WebAuthn / FIDO2 passkey credentials registered by the user.
+          The private key never leaves the device; only the public key
+          material and metadata are stored here.
+        ar: >
+          بيانات اعتماد WebAuthn / FIDO2 المسجلة من قِبل المستخدم.
+          لا تغادر المفاتيح الخاصة الجهاز أبدًا؛ يتم تخزين المفتاح العام والبيانات الوصفية فقط.
+    schema:
+      type: array
+      items:
+        type: object
+        properties:
+          credentialId:
+            type: string
+            description: Base64URL-encoded WebAuthn credential ID
+          publicKey:
+            type: string
+            description: COSE-encoded public key (Base64URL)
+          signCount:
+            type: number
+            description: Monotonic signature counter used for cloning detection
+          deviceType:
+            type: string
+            nullable: true
+            description: Platform hint (e.g. platform, cross-platform)
+            enum:
+              - platform       # TouchID, FaceID, Windows Hello
+              - cross-platform # Hardware security key (YubiKey, etc.)
+          aaguid:
+            type: string
+            nullable: true
+            description: Authenticator AAGUID – identifies the authenticator model
+          friendlyName:
+            type: string
+            nullable: true
+            description: User-assigned label (e.g. "My iPhone", "YubiKey 5")
+          transports:
+            type: array
+            nullable: true
+            description: Supported transports reported by the authenticator
+            items:
+              type: string
+              enum:
+                - usb
+                - nfc
+                - ble
+                - internal
+                - hybrid
+          registeredAt:
+            type: datetime
+            description: Timestamp when this credential was registered
+          lastUsedAt:
+            type: datetime
+            nullable: true
+            description: Timestamp of the most recent successful assertion
+          revokedAt:
+            type: datetime
+            nullable: true
+            description: Timestamp when this credential was revoked
+
+  - name: biometricLastUsedAt
+    type: datetime
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Biometric Last Used At
+        ar: آخر استخدام للمصادقة البيومترية
+      description:
+        en: Timestamp of the most recent successful biometric authentication.
+        ar: توقيت آخر مصادقة بيومترية ناجحة.
+
+  # ---------------------------------------------------------
+  # Profile
+  # ---------------------------------------------------------
+
+  - name: firstName
+    type: string
+    isNullable: true
+    isPublic: true
+    localization:
+      name:
+        en: First Name
+        ar: الاسم الأول
+    length:
+      min: 1
+      max: 50
+
+  - name: lastName
+    type: string
+    isNullable: true
+    isPublic: true
+    localization:
+      name:
+        en: Last Name
+        ar: اسم العائلة
+    length:
+      min: 1
+      max: 50
+
+  - name: avatarUrl
+    type: string
+    isNullable: true
+    isPublic: true
+    localization:
+      name:
+        en: Avatar URL
+        ar: رابط الصورة الرمزية
+      description:
+        en: URL of the user's profile picture.
+        ar: رابط صورة الملف الشخصي للمستخدم.
+    length:
+      max: 2048
+
+  - name: preferredLanguage
+    type: string
+    isNullable: true
+    isPublic: true
+    default: en
+    localization:
+      name:
+        en: Preferred Language
+        ar: اللغة المفضلة
+      description:
+        en: BCP-47 language tag for the user's preferred UI language.
+        ar: رمز اللغة BCP-47 للغة واجهة المستخدم المفضلة.
+    length:
+      min: 2
+      max: 10
+    value:
+      example: ar
+
+  - name: timezone
+    type: string
+    isNullable: true
+    isPublic: true
+    localization:
+      name:
+        en: Timezone
+        ar: المنطقة الزمنية
+      description:
+        en: IANA timezone identifier (e.g. Asia/Riyadh).
+        ar: معرّف المنطقة الزمنية IANA (مثل Asia/Riyadh).
+    length:
+      max: 64
+    value:
+      example: Asia/Riyadh
+
+  # ---------------------------------------------------------
+  # State & Security
+  # ---------------------------------------------------------
+
+  - name: state
+    type: string
+    isNullable: false
+    isIndexed: true
+    isPublic: true
+    default: created
+    localization:
+      name:
+        en: State
+        ar: الحالة
+      description:
+        en: Current lifecycle state of the user account.
+        ar: الحالة الدورية الحالية لحساب المستخدم.
+    enum:
+      - created
+      - pending-verification
+      - pending-approval
+      - active
+      - suspended
+      - locked
+      - inactive
+      - deleted
+
+  - name: failedLoginAttempts
+    type: number
+    isNullable: false
+    default: 0
+    isPublic: false
+    localization:
+      name:
+        en: Failed Login Attempts
+        ar: محاولات تسجيل الدخول الفاشلة
+      description:
+        en: Counter of consecutive failed login attempts. Reset on successful login.
+        ar: عداد محاولات تسجيل الدخول الفاشلة المتتالية. يُعاد ضبطه عند تسجيل الدخول بنجاح.
+
+  - name: lockedUntil
+    type: datetime
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Locked Until
+        ar: مقفل حتى
+      description:
+        en: Datetime until which the account is temporarily locked due to failed login attempts.
+        ar: التاريخ والوقت الذي يظل فيه الحساب مقفلاً مؤقتًا بسبب محاولات تسجيل الدخول الفاشلة.
+
+  - name: suspensionReason
+    type: string
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Suspension Reason
+        ar: سبب التعليق
+      description:
+        en: Administrative reason recorded when the account is suspended.
+        ar: السبب الإداري المسجل عند تعليق الحساب.
+    length:
+      max: 500
+
+  - name: lastLoginAt
+    type: datetime
+    isNullable: true
+    isPublic: true
+    localization:
+      name:
+        en: Last Login At
+        ar: آخر تسجيل دخول
+      description:
+        en: Timestamp of the user's most recent successful login.
+        ar: توقيت آخر تسجيل دخول ناجح للمستخدم.
+
+  - name: lastLoginIp
+    type: string
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Last Login IP
+        ar: عنوان IP لآخر تسجيل دخول
+      description:
+        en: IP address (IPv4 or IPv6) from which the user last logged in.
+        ar: عنوان IP (IPv4 أو IPv6) الذي سجّل المستخدم منه الدخول آخر مرة.
+    value:
+      regExp: '^((\d{1,3}\.){3}\d{1,3}|([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4})$'
+
+  - name: lastLoginMethod
+    type: string
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Last Login Method
+        ar: طريقة آخر تسجيل دخول
+      description:
+        en: Authentication method used during the most recent login.
+        ar: طريقة المصادقة المستخدمة في آخر تسجيل دخول.
+    enum:
+      - password
+      - social-google
+      - social-facebook
+      - social-twitter-x
+      - social-github
+      - social-linkedin
+      - social-apple
+      - social-microsoft
+      - social-slack
+      - social-discord
+      - biometric
+      - magic-link
+      - otp-sms
+      - otp-email
+
+  # ---------------------------------------------------------
+  # Multi-Tenancy
+  # ---------------------------------------------------------
+
+  - name: tenantId
+    type: number
+    isNullable: true
+    isIndexed: true
+    isPublic: false
+    localization:
+      name:
+        en: Tenant Id
+        ar: معرف المستأجر
+      description:
+        en: Reference to the tenant this user belongs to. Null for super-admin users.
+        ar: مرجع إلى المستأجر الذي ينتمي إليه المستخدم. فارغ للمستخدمين المشرفين الرئيسيين.
+    foreignKey:
+      entity: tenant
+      attribute: id
+
+  # ---------------------------------------------------------
+  # Audit (isAuditable)
+  # ---------------------------------------------------------
+
+  - name: createdBy
+    type: number
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Created By
+        ar: أنشئ بواسطة
+    foreignKey:
+      entity: user
+      attribute: id
+
+  - name: createdAt
+    type: datetime
+    isNullable: false
+    isPublic: true
+    default: now
+    localization:
+      name:
+        en: Created At
+        ar: تاريخ الإنشاء
+
+  - name: updatedBy
+    type: number
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Updated By
+        ar: عُدِّل بواسطة
+    foreignKey:
+      entity: user
+      attribute: id
+
+  - name: updatedAt
+    type: datetime
+    isNullable: true
+    isPublic: true
+    localization:
+      name:
+        en: Updated At
+        ar: تاريخ التعديل
+
+  - name: deletedAt
+    type: datetime
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Deleted At
+        ar: تاريخ الحذف
+
+  - name: deletedBy
+    type: number
+    isNullable: true
+    isPublic: false
+    localization:
+      name:
+        en: Deleted By
+        ar: حُذف بواسطة
+    foreignKey:
+      entity: user
+      attribute: id
+
+
+# =========================================================
+# ACTIONS
+# =========================================================
+actions:
+
+  # --- Lifecycle ---
+  - name: create
+    enabled: true
+    description: Administratively create a user account (bypasses self-registration flow).
+
+  - name: register
+    enabled: true
+    description: Self-service registration. Transitions user from created → pending-verification.
+
+  - name: edit
+    enabled: true
+    description: Alias for update (UI-friendly).
+
+  - name: update
+    enabled: true
+    description: Update mutable user profile fields.
+
+  - name: soft-delete
+    enabled: true
+    description: Mark the user as deleted without physical removal.
+
+  - name: restore
+    enabled: true
+    description: Restore a soft-deleted user to inactive state.
+
+  - name: dispose
+    enabled: true
+    description: Permanently and irreversibly remove all user data (GDPR erasure).
+
+  # --- State Management ---
+  - name: lock
+    enabled: true
+    description: Lock the account until a specific datetime or manual unlock.
+
+  - name: unlock
+    enabled: true
+    description: Remove an active lock and return the account to active state.
+
+  - name: suspend
+    enabled: true
+    description: Administratively suspend the account with an optional reason.
+
+  - name: ban
+    enabled: true
+    description: Permanently ban the user (hard suspension with no restore path).
+
+  - name: activate
+    enabled: true
+    description: Move the account to active state.
+
+  - name: deactivate
+    enabled: true
+    description: Move the account to inactive state.
+
+  - name: approve
+    enabled: true
+    description: Approve a pending-approval account and move it to active.
+
+  - name: reject
+    enabled: true
+    description: Reject a pending-approval account.
+
+  # --- Verification ---
+  - name: verify
+    enabled: true
+    description: Verify the user account (general — triggers email or phone verification internally).
+
+  - name: verify-email
+    enabled: true
+    description: Confirm the email address using a verification token.
+
+  - name: verify-phone
+    enabled: true
+    description: Confirm the phone number using an OTP.
+
+  # --- Session ---
+  - name: login
+    enabled: true
+    description: Authenticate the user and issue a session / token pair.
+
+  - name: logout
+    enabled: true
+    description: Invalidate the current session / refresh token.
+
+  - name: revoke-session
+    enabled: true
+    description: Administratively or self-service revoke a specific session.
+
+  # --- Password ---
+  - name: change-password
+    enabled: true
+    description: Change password when the current password is known.
+
+  - name: request-password-reset
+    enabled: true
+    description: Initiate the forgot-password flow; generates and sends a reset token.
+
+  - name: reset-password
+    enabled: true
+    description: Set a new password using a valid reset token.
+
+  # --- MFA ---
+  - name: enroll-mfa
+    enabled: true
+    description: Begin MFA enrollment for a chosen method (TOTP, SMS, email, push).
+
+  - name: confirm-mfa-enrollment
+    enabled: true
+    description: Confirm and activate MFA enrollment by verifying the first OTP/TOTP code.
+
+  - name: disable-mfa
+    enabled: true
+    description: Disable MFA on the account (requires re-authentication or recovery code).
+
+  - name: generate-mfa-backup-codes
+    enabled: true
+    description: Generate a fresh set of hashed single-use backup codes.
+
+  - name: verify-mfa
+    enabled: true
+    description: Validate an MFA challenge (TOTP, OTP, backup code, or push confirmation).
+
+  - name: change-mfa-method
+    enabled: true
+    description: Switch the preferred MFA method after re-authentication.
+
+  # --- Social / OAuth ---
+  - name: link-social-provider
+    enabled: true
+    description: Link an OAuth/OIDC social provider account to this user.
+
+  - name: unlink-social-provider
+    enabled: true
+    description: Remove a linked social provider from this user account.
+
+  - name: social-login
+    enabled: true
+    description: Authenticate via an OAuth/OIDC social provider (login or register).
+
+  # --- Biometric / WebAuthn ---
+  - name: register-biometric-credential
+    enabled: true
+    description: Register a new WebAuthn/FIDO2 passkey or biometric credential.
+
+  - name: verify-biometric-credential
+    enabled: true
+    description: Authenticate using a registered biometric credential (WebAuthn assertion).
+
+  - name: revoke-biometric-credential
+    enabled: true
+    description: Revoke a specific biometric credential by credentialId.
+
+  - name: disable-biometric-login
+    enabled: true
+    description: Disable biometric login and revoke all enrolled credentials.
+
+  # --- Add (disabled) ---
+  - name: add
+    enabled: false
+    description: Not applicable — use create or register instead.
+
+
+# =========================================================
+# EVENTS
+# =========================================================
+events:
+
+  # --- Lifecycle ---
+  - name: user-created
+    enabled: true
+    description: Fired when a user is administratively created.
+
+  - name: user-registered
+    enabled: true
+    description: Fired when a user completes self-service registration.
+
+  - name: user-updated
+    enabled: true
+    description: Fired when user profile data is modified.
+
+  - name: user-profile-updated
+    enabled: true
+    description: Fired specifically when profile fields (name, avatar, language, etc.) change.
+
+  - name: user-deleted
+    enabled: true
+    description: Fired when a user is soft-deleted.
+
+  - name: user-restored
+    enabled: true
+    description: Fired when a soft-deleted user is restored.
+
+  - name: user-disposed
+    enabled: true
+    description: Fired after permanent erasure of user data (GDPR).
+
+  # --- State ---
+  - name: user-locked
+    enabled: true
+    description: Fired when the user account is locked.
+
+  - name: user-unlocked
+    enabled: true
+    description: Fired when the user account lock is removed.
+
+  - name: user-suspended
+    enabled: true
+    description: Fired when the user account is suspended.
+
+  - name: user-banned
+    enabled: true
+    description: Fired when the user is permanently banned.
+
+  - name: user-activated
+    enabled: true
+    description: Fired when the user account becomes active.
+
+  - name: user-deactivated
+    enabled: true
+    description: Fired when the user account is deactivated.
+
+  - name: user-approved
+    enabled: true
+    description: Fired when a pending-approval account is approved.
+
+  - name: user-rejected
+    enabled: true
+    description: Fired when a pending-approval account is rejected.
+
+  # --- Verification ---
+  - name: user-verified
+    enabled: true
+    description: Fired when overall account verification is complete.
+
+  - name: user-email-verified
+    enabled: true
+    description: Fired when the email address is successfully verified.
+
+  - name: user-phone-verified
+    enabled: true
+    description: Fired when the phone number is successfully verified.
+
+  # --- Session ---
+  - name: user-logged-in
+    enabled: true
+    description: Fired on every successful login regardless of method.
+
+  - name: user-logged-out
+    enabled: true
+    description: Fired when the user explicitly logs out.
+
+  - name: user-login-failed
+    enabled: true
+    description: Fired on each failed login attempt. Useful for alerting and rate-limiting.
+
+  - name: user-session-revoked
+    enabled: true
+    description: Fired when a specific session is revoked.
+
+  # --- Password ---
+  - name: user-password-changed
+    enabled: true
+    description: Fired after a successful password change.
+
+  - name: user-password-reset-requested
+    enabled: true
+    description: Fired when a password reset is requested.
+
+  - name: user-password-reset
+    enabled: true
+    description: Fired after a password is successfully reset.
+
+  # --- MFA ---
+  - name: user-mfa-enrolled
+    enabled: true
+    description: Fired when MFA enrollment is successfully confirmed.
+
+  - name: user-mfa-disabled
+    enabled: true
+    description: Fired when MFA is disabled on the account.
+
+  - name: user-mfa-verified
+    enabled: true
+    description: Fired on every successful MFA challenge.
+
+  - name: user-mfa-failed
+    enabled: true
+    description: Fired on a failed MFA challenge attempt.
+
+  - name: user-mfa-method-changed
+    enabled: true
+    description: Fired when the preferred MFA method is updated.
+
+  - name: user-mfa-backup-codes-generated
+    enabled: true
+    description: Fired when a new set of backup codes is generated.
+
+  - name: user-mfa-backup-code-used
+    enabled: true
+    description: Fired when a backup code is consumed during MFA.
+
+  # --- Social / OAuth ---
+  - name: user-social-provider-linked
+    enabled: true
+    description: Fired when a social provider is linked to the user account.
+
+  - name: user-social-provider-unlinked
+    enabled: true
+    description: Fired when a social provider is unlinked from the user account.
+
+  - name: user-social-login
+    enabled: true
+    description: Fired when a user authenticates via a social provider.
+
+  # --- Biometric ---
+  - name: user-biometric-credential-registered
+    enabled: true
+    description: Fired when a new WebAuthn credential is successfully registered.
+
+  - name: user-biometric-credential-revoked
+    enabled: true
+    description: Fired when a specific biometric credential is revoked.
+
+  - name: user-biometric-login
+    enabled: true
+    description: Fired on every successful biometric (WebAuthn) authentication.
+
+  - name: user-biometric-login-failed
+    enabled: true
+    description: Fired on a failed biometric authentication attempt.
+
+  - name: user-biometric-disabled
+    enabled: true
+    description: Fired when biometric login is fully disabled for the account.
+
+
+# =========================================================
+# STATES
+# =========================================================
+states:
+
+  - name: created
+    initial: true
+    terminal: false
+    description: Account record exists but registration is not yet complete.
+
+  - name: pending-verification
+    initial: false
+    terminal: false
+    description: Awaiting email or phone verification.
+
+  - name: pending-approval
+    initial: false
+    terminal: false
+    description: Verification done; awaiting manual administrative approval.
+
+  - name: active
+    initial: false
+    terminal: false
+    description: Fully operational account.
+
+  - name: suspended
+    initial: false
+    terminal: false
+    description: Temporarily disabled by an administrator.
+
+  - name: locked
+    initial: false
+    terminal: false
+    description: Temporarily locked due to security policy (e.g. brute-force protection).
+
+  - name: inactive
+    initial: false
+    terminal: false
+    description: Dormant account; can be reactivated.
+
+  - name: deleted
+    initial: false
+    terminal: true
+    description: Soft-deleted; excluded from all normal queries.
+
+
+# =========================================================
+# STATE TRANSITIONS
+# =========================================================
+transitions:
+
+  - name: register
+    from: created
+    to: pending-verification
+    action: register
+    emits:
+      - user-registered
+    description: User submits registration form. Verification tokens are dispatched.
+
+  - name: verify
+    from: pending-verification
+    to: active
+    action: verify
+    emits:
+      - user-verified
+      - user-activated
+    description: >
+      User confirms email/phone. If tenant requires approval, transition goes to
+      pending-approval instead (see verify-then-approve below).
+
+  - name: verify-then-approve
+    from: pending-verification
+    to: pending-approval
+    action: verify
+    emits:
+      - user-verified
+    description: Tenant-level approval is required after verification.
+
+  - name: approve
+    from: pending-approval
+    to: active
+    action: approve
+    emits:
+      - user-approved
+      - user-activated
+    description: Administrator approves the pending account.
+
+  - name: reject
+    from: pending-approval
+    to: inactive
+    action: reject
+    emits:
+      - user-rejected
+    description: Administrator rejects the pending account.
+
+  - name: activate
+    from:
+      - inactive
+      - suspended
+    to: active
+    action: activate
+    emits:
+      - user-activated
+    description: Reactivate an inactive or previously suspended account.
+
+  - name: deactivate
+    from: active
+    to: inactive
+    action: deactivate
+    emits:
+      - user-deactivated
+    description: Voluntarily or administratively deactivate an active account.
+
+  - name: suspend
+    from: active
+    to: suspended
+    action: suspend
+    emits:
+      - user-suspended
+    description: Administratively suspend an active account.
+
+  - name: lock
+    from: active
+    to: locked
+    action: lock
+    emits:
+      - user-locked
+    description: Lock the account (e.g. after N consecutive failed login attempts).
+
+  - name: unlock
+    from: locked
+    to: active
+    action: unlock
+    emits:
+      - user-unlocked
+    description: Remove an existing lock and restore the account to active.
+
+  - name: soft-delete
+    from:
+      - active
+      - inactive
+      - suspended
+      - locked
+    to: deleted
+    action: soft-delete
+    emits:
+      - user-deleted
+    description: Soft-delete the account. Sessions are invalidated immediately.
+
+  - name: restore
+    from: deleted
+    to: inactive
+    action: restore
+    emits:
+      - user-restored
+    description: Restore a soft-deleted account to inactive state for review.
+
+  - name: ban
+    from:
+      - active
+      - inactive
+      - suspended
+      - locked
+    to: deleted
+    action: ban
+    emits:
+      - user-banned
+      - user-deleted
+    description: >
+      Permanently ban the user. Uses the deleted terminal state;
+      restore action is administratively blocked for banned accounts
+      via a banReason flag (tracked in suspensionReason).

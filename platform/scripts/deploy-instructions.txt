@@ -1,0 +1,35 @@
+Deploy All Platforms
+Bash
+
+# 1. Make scripts executable
+chmod +x scripts/*.sh
+
+# 2. Setup complete multi-platform environment
+./scripts/setup-multi-platform.sh
+
+# 3. Add domains to /etc/hosts
+sudo sh -c 'cat >> /etc/hosts <<EOF
+127.0.0.1   api.solutions.i-fikra.local
+127.0.0.1   api.simw.local
+127.0.0.1   api.lady-driver.local
+EOF'
+
+# 4. Test all platforms
+./scripts/test-all-platforms.sh
+Deploy Single Platform
+Bash
+
+# Deploy specific platform
+./scripts/deploy-platform.sh i-fikra solutions dev
+
+# Or with different environment
+./scripts/deploy-platform.sh i-fikra solutions staging
+./scripts/deploy-platform.sh i-fikra solutions production
+Update Platform Configuration
+Bash
+
+# 1. Edit configuration
+vim clients/i-fikra/platforms/solutions/infrastructure/dev/dev.yaml
+
+# 2. Regenerate and redeploy
+./scripts/deploy-platform.sh i-fikra solutions dev

@@ -1,0 +1,41 @@
+platform:
+  code: simw
+  organization: apa
+  
+  name:
+    en: "Smart Integration Middleware"
+    ar: "نظام النافذة الموحدة"
+  
+  domain:
+    dev: api.simw.local
+    staging: api-staging.simw.gov.sa
+    production: api.simw.gov.sa
+  
+  services:
+    enabled:
+      - customs
+      - shipping
+      - declarations
+      - compliance
+      - authentication
+    
+    customs:
+      enabled: true
+      database: oracle
+      
+    declarations:
+      enabled: true
+      formats:
+        - xml
+        - edifact
+        - json
+  
+  database:
+    provider: oracle
+    port: 1521
+  
+  compliance:
+    standards:
+      - fal
+      - wco
+      - edifact

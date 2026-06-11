@@ -1,0 +1,19 @@
+organization:
+  code: i-fikra
+  name: i-fikra
+  
+  localization:
+    en: "i-fikra Technology Solutions"
+    ar: "آي فكرة للحلول التقنية"
+  
+  contact:
+    email: contact@i-fikra.com
+    website: https://i-fikra.com
+  
+  branding:
+    primary_color: "#2563eb"
+    secondary_color: "#1e40af"
+    logo: "shared/assets/logo.png"
+  
+  platforms:
+    - solutions

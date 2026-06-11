@@ -1,0 +1,37 @@
+platform:
+  code: main
+  organization: lady-driver
+  
+  name:
+    en: "Lady Driver Platform"
+    ar: "منصة سائقة سيدات"
+  
+  domain:
+    dev: api.lady-driver.local
+    staging: api-staging.lady-driver.com
+    production: api.lady-driver.com
+  
+  services:
+    enabled:
+      - drivers
+      - riders
+      - trips
+      - payments
+      - notifications
+      - tracking
+    
+    drivers:
+      enabled: true
+      database: postgresql
+      
+    trips:
+      enabled: true
+      realtime: true
+      
+    tracking:
+      enabled: true
+      provider: google-maps
+  
+  database:
+    provider: postgresql
+    port: 5432

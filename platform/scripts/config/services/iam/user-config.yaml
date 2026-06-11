@@ -1,0 +1,240 @@
+attributes:
+  id
+  code
+  username
+
+  NationalId
+  passportNumber
+  driversLicenseNumber
+  
+  contactId
+  email
+  emailVerified
+  secondaryEmail
+  secondaryEmailVerified
+  isEmailPublic
+  phone
+  phoneVerified
+  secondaryPhone
+  secondaryPhoneVerified
+  isPhonePublic
+  whatsapp
+  whatsappVerified
+  telegram
+  telegramVerified
+  landline
+  fax
+  website
+
+  passwordHash
+  passwordChangedAt
+  passwordResetToken
+  passwordResetTokenExpiresAt
+  
+  mfaEnabled
+  mfaMethod
+  mfaSecret
+  mfaSecretVerified
+  mfaBackupCodes
+  mfaRecoveryEmail
+  mfaEnrolledAt
+  mfaLastUsedAt
+  
+  socialProviders
+  
+  biometricEnabled
+  biometricCredentials
+  biometricLastUsedAt
+  
+  localizationId
+  firstName
+  lastName
+  fullName
+  jobTitle
+  description
+  
+  mediaId
+  avatarUrl
+  thumbnailUrl
+  fullImageUrl
+  coverImageUrl
+  
+  settingsId
+  preferredLanguage
+  preferredTheme
+  timezone
+  
+  statusId
+  state
+  
+  categoryId
+  userType
+  tenantId
+  organizationId
+  departmentId
+
+  failedLoginAttempts
+  lockedUntil
+  suspensionReason
+  lastLoginAt
+  lastLoginIp
+  lastLoginMethod
+  
+
+  createdBy
+  createdAt
+  updatedBy
+  updatedAt
+  deletedAt
+  deletedBy
+
+actions:
+  create
+  import
+  register
+  edit
+  update
+  soft-delete
+  restore
+  dispose
+  lock
+  unlock
+  suspend
+  ban
+  deactivate
+  activate
+  approve
+  reject
+  verify
+  verify-email
+  verify-phone
+  login
+  logout
+  revoke-session
+  change-password
+  request-password-reset
+  reset-password
+  enroll-mfa
+  confirm-mfa-enrollment
+  disable-mfa
+  generate-mfa-backup-codes
+  verify-mfa
+  change-mfa-method
+  link-social-provider
+  unlink-social-provider
+  social-login
+  register-biometric-credential
+  verify-biometric-credential
+  revoke-biometric-credential
+  disable-biometric-login
+
+events:
+  user-created
+  user-imported
+  user-registered
+  user-edited
+  user-updated
+  user-deleted
+  user-restored
+  user-disposed
+  user-locked
+  user-unlocked
+  user-suspended
+  user-banned
+  user-activated
+  user-deactivated
+  user-approved
+  user-rejected
+  user-verified
+  user-email-verified
+  user-phone-verified
+  user-logged-in
+  user-logged-out
+  user-login-failed
+  user-session-revoked
+  user-password-changed
+  user-password-reset-requested
+  user-password-reset
+  user-mfa-enrolled
+  user-mfa-disabled
+  user-mfa-verified
+  user-mfa-failed
+  user-mfa-method-changed
+  user-mfa-backup-codes-generated
+  user-mfa-backup-code-used
+  user-social-provider-linked
+  user-social-provider-unlinked
+  user-social-login
+  user-biometric-credential-registered
+  user-biometric-credential-revoked
+  user-biometric-login
+  user-biometric-login-failed
+  user-biometric-disabled
+
+states:
+  created
+  pending-verification
+  pending-approval
+  active
+  suspended
+  locked
+  inactive
+  banned
+  deleted
+
+transitions:
+  create-user
+  register-user
+  import-user
+  edit-user
+  update-user
+  soft-delete-user
+  restore-user
+  dispose-user
+  lock-user
+  unlock-user
+  suspend-user
+  ban-user
+  activate-user
+  deactivate-user
+  approve-user
+  reject-user
+  verify-user
+  verify-user-email
+  verify-user-phone
+  verify-then-approve-user
+  login-user
+  logout-user
+  revoke-user-session
+  change-user-password
+  request-user-password-reset
+  reset-user-password
+  enroll-user-mfa
+  confirm-user-mfa-enrollment
+  disable-user-mfa
+  generate-user-mfa-backup-codes
+  verify-user-mfa
+  change-user-mfa-method
+  link-user-social-provider
+  unlink-user-social-provider
+  social-login-user
+  register-user-biometric-credential
+  verify-user-biometric-credential
+  revoke-user-biometric-credential
+  disable-user-biometric-login
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+

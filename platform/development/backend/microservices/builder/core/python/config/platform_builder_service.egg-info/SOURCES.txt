@@ -1,0 +1,6 @@
+pyproject.toml
+platform_builder_service.egg-info/PKG-INFO
+platform_builder_service.egg-info/SOURCES.txt
+platform_builder_service.egg-info/dependency_links.txt
+platform_builder_service.egg-info/requires.txt
+platform_builder_service.egg-info/top_level.txt

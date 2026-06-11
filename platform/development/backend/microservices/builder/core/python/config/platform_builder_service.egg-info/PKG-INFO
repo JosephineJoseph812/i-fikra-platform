@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: platform-builder-service
+Version: 1.19.0
+Summary: Platform Builder Microservice - Code Generation Engine
+Requires-Python: >=3.11
+Requires-Dist: fastapi==0.115.0
+Requires-Dist: uvicorn[standard]==0.30.6
+Requires-Dist: jinja2==3.1.4
+Requires-Dist: pydantic==2.9.2
+Requires-Dist: python-dotenv==1.0.1
+Requires-Dist: sqlalchemy==2.0.35
+Requires-Dist: asyncpg==0.29.0
+Requires-Dist: structlog==24.4.0
