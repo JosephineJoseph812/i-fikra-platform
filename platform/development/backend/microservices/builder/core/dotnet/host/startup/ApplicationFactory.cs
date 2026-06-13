@@ -14,7 +14,7 @@ public static class ApplicationFactory
     {
         DependencyInjection.Register(builder.Services);
         PresentationRegistry.Register(builder.Services);
-        SwaggerRegistry.Register(builder.Services);
+    builder.Services.RegisterSwagger();
     }
 
     private static void ConfigurePipeline(WebApplication app)

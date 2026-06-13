@@ -5,10 +5,10 @@ public static class ModuleRegistry
     public static void RegisterModules(IServiceCollection services)
     {
         // Platforms
-        PlatformsModule.Register(services);
+      //  PlatformsModule.Register(services);
 
         // Generators
-        GeneratorsModule.Register(services);
+       // GeneratorsModule.Register(services);
 
         // Metadata (later)
         // MetadataModule.Register(services);

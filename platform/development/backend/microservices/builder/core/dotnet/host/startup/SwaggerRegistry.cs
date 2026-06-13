@@ -1,6 +1,6 @@
 using Microsoft.OpenApi.Models;
 
-namespace Core.Host.Startup;
+namespace Core.Startup.dotnet;
 
 public static class SwaggerRegistry
 {
@@ -14,7 +14,6 @@ public static class SwaggerRegistry
                 Version = "v1"
             });
 
-         
             options.SwaggerDoc("generators", new OpenApiInfo
             {
                 Title = "Generators Module API",
@@ -26,6 +25,16 @@ public static class SwaggerRegistry
                 Title = "Platforms Module API",
                 Version = "v1"
             });
+        });
+    }
+
+    public static void Use(WebApplication app)
+    {
+        app.UseSwagger();
+
+        app.UseSwaggerUI(options =>
+        {
+            options.SwaggerEndpoint("/swagger/v1/swagger.json", "Builder API V1");
         });
     }
 }
