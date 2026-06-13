@@ -8,7 +8,7 @@ public static class DependencyInjection
         services.AddLogging();
 
         // Register generator client
-        services.AddScoped<IGeneratorClient, GeneratorHttpClient>();
+       // services.AddScoped<IGeneratorClient, GeneratorHttpClient>();
 
         ModuleRegistry.RegisterModules(services);
     }
